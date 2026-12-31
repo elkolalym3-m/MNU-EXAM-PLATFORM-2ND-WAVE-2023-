@@ -6,8 +6,8 @@
   "use strict";
 
   const APP_RELEASE = null;
-  const APP_BUILD_ID = "2026-12-31-v20.13";
-  const ASSET_VER = "169";
+  const APP_BUILD_ID = "2026-12-31-v20.14";
+  const ASSET_VER = "170";
   const SUBJECT_ACCENTS = {
     "clinical-pharmacy-practice": "#f43f5e",
     "medical-microbiology": "#06b6d4",
@@ -3247,32 +3247,31 @@
       <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 quiz-prose">
         <!-- Exam Room Main Column -->
         <div class="lg:col-span-8">
-          <div class="surface-obsidian flex flex-wrap items-center justify-between gap-2.5 rounded-2xl px-4 py-3">
-            <div class="flex min-w-0 flex-1 items-center gap-3">
-              <button id="quizExitBtn" type="button" class="shrink-0 whitespace-nowrap min-h-[36px] rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
+          <div class="mnu-quiz-hud surface-obsidian rounded-2xl px-3.5 py-3 sm:px-4">
+            <div class="flex items-center justify-between gap-2">
+              <button id="quizExitBtn" type="button" class="mnu-lg-pill shrink-0 inline-flex items-center gap-1.5 whitespace-nowrap min-h-[36px] px-3 py-1.5 text-xs font-bold text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
                 ${IC.x}<span>${canAutoSaveKey(qz.quizKey) ? "Save & Exit" : "Exit"}</span>
               </button>
-              <div class="min-w-0">
-                <div class="truncate text-xs font-bold text-white sm:text-sm">${escapeHtml(qz.title)}</div>
-                <div class="tabular-nums text-[11px] text-slate-400">
-                  ${answeredCount} of ${total} answered • ${qz.mode === "exam" ? (qz.endsAt ? "Timed Exam" : "Untimed Exam") : (qz.endsAt ? "Timed Study" : "Study Mode")}
+              <div class="flex shrink-0 items-center gap-2">
+                ${remSec !== null ? `
+                  <span id="examTimerPill" role="timer" aria-live="off" class="mnu-lg-pill tabular-nums inline-flex items-center gap-1.5 min-h-[36px] ${remSec <= 120 ? "mnu-lg-rose text-rose-200 animate-pulse" : "mnu-lg-gold text-amber-200"} px-3 py-1 text-xs font-extrabold">
+                    ${formatCountdown(remSec)}
+                  </span>
+                ` : ""}
+                <div class="hidden items-center gap-0.5 rounded-full border border-white/12 bg-white/[0.05] p-0.5 sm:inline-flex" role="group" aria-label="Text size">
+                  <button type="button" data-font-step="-1" title="Smaller text" aria-label="Smaller text" class="font-scale-btn flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold text-slate-300 hover:bg-white/10 hover:text-white">A−</button>
+                  <button type="button" data-font-step="1" title="Larger text" aria-label="Larger text" class="font-scale-btn flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold text-slate-300 hover:bg-white/10 hover:text-white">A+</button>
                 </div>
+                <button id="toggleNavGridBtn" type="button" aria-expanded="${state.showNavGrid ? "true" : "false"}" class="mnu-lg-pill mnu-lg-gold tabular-nums min-h-[36px] px-3 py-1.5 text-xs font-bold text-amber-200 lg:hidden">
+                  Grid (${answeredCount}/${total})
+                </button>
               </div>
             </div>
-
-            <div class="flex shrink-0 items-center gap-2">
-              ${remSec !== null ? `
-                <span id="examTimerPill" role="timer" aria-live="off" class="tabular-nums inline-flex items-center gap-1.5 rounded-xl border ${remSec <= 120 ? "border-rose-400/50 bg-rose-500/20 text-rose-200 animate-pulse" : "border-amber-400/35 bg-amber-400/12 text-amber-200"} px-2.5 py-1 text-xs font-extrabold">
-                  ${formatCountdown(remSec)}
-                </span>
-              ` : ""}
-              <div class="hidden items-center gap-0.5 rounded-xl border border-white/10 bg-white/[0.04] p-0.5 sm:inline-flex" role="group" aria-label="Text size">
-                <button type="button" data-font-step="-1" title="Smaller text" aria-label="Smaller text" class="font-scale-btn flex h-7 w-7 items-center justify-center rounded-lg text-[11px] font-bold text-slate-300 hover:bg-white/10 hover:text-white">A−</button>
-                <button type="button" data-font-step="1" title="Larger text" aria-label="Larger text" class="font-scale-btn flex h-7 w-7 items-center justify-center rounded-lg text-[11px] font-bold text-slate-300 hover:bg-white/10 hover:text-white">A+</button>
+            <div class="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-t border-white/[0.07] pt-2">
+              <div class="truncate text-xs font-extrabold text-white sm:text-sm">${escapeHtml(qz.title)}</div>
+              <div class="tabular-nums text-[11px] font-medium text-slate-400">
+                ${answeredCount}/${total} answered · ${qz.mode === "exam" ? (qz.endsAt ? "Timed Exam" : "Untimed Exam") : (qz.endsAt ? "Timed Study" : "Study Mode")}
               </div>
-              <button id="toggleNavGridBtn" type="button" aria-expanded="${state.showNavGrid ? "true" : "false"}" class="tabular-nums min-h-[36px] rounded-xl border border-amber-400/30 bg-amber-400/10 px-3 py-1.5 text-xs font-semibold text-amber-200 lg:hidden">
-                Grid (${answeredCount}/${total})
-              </button>
             </div>
           </div>
 
