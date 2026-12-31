@@ -6981,3 +6981,98 @@ html[data-theme="light"] .mnu-lg-pill {
     0 14px 30px -18px rgba(32, 24, 10, 0.16) !important;
   color: #1a160f !important;
 }
+
+
+/* ============================================================================
+   MNU v20.15 — SCULPTED APPLE LIQUID GLASS QUESTION COUNTER & PLATFORM-WIDE BADGES
+   ============================================================================ */
+
+.mnu-q-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(245, 200, 82, 0.28) 0%, transparent 70%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.14) 0%, rgba(22, 18, 12, 0.68) 100%);
+  border: 1px solid rgba(242, 206, 114, 0.42);
+  box-shadow:
+    inset 0 1.2px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 8px 18px -10px rgba(212, 175, 55, 0.45);
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  font-family: var(--font-display, var(--font-sans));
+  line-height: 1;
+}
+.mnu-q-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #f6d573;
+  box-shadow: 0 0 10px rgba(246, 213, 115, 0.9);
+}
+.mnu-q-cur {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #fde9a8;
+  letter-spacing: -0.01em;
+}
+.mnu-q-sep {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(248, 224, 152, 0.45);
+}
+.mnu-q-tot {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: rgba(248, 232, 188, 0.72);
+}
+
+.mnu-topic-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.10) 0%, rgba(15, 19, 32, 0.58) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(16px) saturate(175%);
+  -webkit-backdrop-filter: blur(16px) saturate(175%);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.mnu-lg-pill.mnu-lg-emerald {
+  background:
+    radial-gradient(circle at 25% 15%, rgba(16, 185, 129, 0.28) 0%, transparent 72%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.12) 0%, rgba(10, 26, 22, 0.64) 100%) !important;
+  border-color: rgba(52, 211, 153, 0.42) !important;
+}
+
+/* Elevate ALL .forge-mini-tag badges (168 MCQs, 48 Qs, IN, TH, L01...) to Liquid Glass Capsules */
+.forge-mini-tag {
+  border-radius: 999px !important;
+  backdrop-filter: blur(12px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(165%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+html[data-theme="light"] .mnu-q-pill {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(212, 165, 45, 0.22) 0%, transparent 70%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 238, 220, 0.88) 100%);
+  border-color: rgba(180, 134, 32, 0.36);
+}
+html[data-theme="light"] .mnu-q-cur { color: #7c560d; }
+html[data-theme="light"] .mnu-q-tot { color: #8c6c28; }
+html[data-theme="light"] .mnu-topic-pill {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(15, 18, 24, 0.10);
+  color: #334155;
+}

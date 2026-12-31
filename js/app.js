@@ -6,8 +6,8 @@
   "use strict";
 
   const APP_RELEASE = null;
-  const APP_BUILD_ID = "2026-12-31-v20.14";
-  const ASSET_VER = "170";
+  const APP_BUILD_ID = "2026-12-31-v20.15";
+  const ASSET_VER = "171";
   const SUBJECT_ACCENTS = {
     "clinical-pharmacy-practice": "#f43f5e",
     "medical-microbiology": "#06b6d4",
@@ -2356,7 +2356,7 @@
                                 </button>
                               ` : ""}
                               <button id="printDoctorBankPdfBtn" type="button" title="Download Solved Doctor Bank MCQs as PDF" class="mnu-tile-btn mnu-tile-solved focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
-                                <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".28" d="M5.5 2.75A2.25 2.25 0 0 0 3.25 5v14A2.25 2.25 0 0 0 5.5 21.25h7.15a5.75 5.75 0 0 1 6.1-8.8V8.8a2.25 2.25 0 0 0-.66-1.59l-3.8-3.8a2.25 2.25 0 0 0-1.59-.66H5.5Z"/><path fill="currentColor" opacity=".62" d="M13 2.9v4.1A1.75 1.75 0 0 0 14.75 8.75h4.1L13 2.9Z"/><path fill="currentColor" d="M7.25 10.5a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Zm0 3.25a.75.75 0 0 1 .75-.75h2.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Z"/><g class="dl-arrow-g"><circle cx="17.25" cy="17.25" r="4.75" fill="currentColor"/><path d="M15.15 17.3l1.35 1.35 2.7-2.8" stroke="#0c0e14" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
+                                <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 256 256" fill="none" aria-hidden="true"><g fill="currentColor"><path d="M208 88h-56V32Z" opacity=".2"/><path d="m213.66 82.34l-56-56A8 8 0 0 0 152 24H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a8 8 0 0 0-2.34-5.66M160 51.31L188.69 80H160ZM200 216H56V40h88v48a8 8 0 0 0 8 8h48zm-42.34-61.66a8 8 0 0 1 0 11.32l-24 24a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L120 164.69V120a8 8 0 0 1 16 0v44.69l10.34-10.35a8 8 0 0 1 11.32 0"/></g></svg></span>
                                 <span class="mnu-tile-lbl">Solved</span>
                               </button>
                               ${saved ? `
@@ -2409,7 +2409,7 @@
                             </button>
                             <div class="mnu-lec-tiles">
                               <button id="printFinalExamPdfBtn" type="button" title="Download Solved Final Exam as PDF" class="mnu-tile-btn mnu-tile-solved focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
-                                <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".28" d="M5.5 2.75A2.25 2.25 0 0 0 3.25 5v14A2.25 2.25 0 0 0 5.5 21.25h7.15a5.75 5.75 0 0 1 6.1-8.8V8.8a2.25 2.25 0 0 0-.66-1.59l-3.8-3.8a2.25 2.25 0 0 0-1.59-.66H5.5Z"/><path fill="currentColor" opacity=".62" d="M13 2.9v4.1A1.75 1.75 0 0 0 14.75 8.75h4.1L13 2.9Z"/><path fill="currentColor" d="M7.25 10.5a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Zm0 3.25a.75.75 0 0 1 .75-.75h2.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Z"/><g class="dl-arrow-g"><circle cx="17.25" cy="17.25" r="4.75" fill="currentColor"/><path d="M15.15 17.3l1.35 1.35 2.7-2.8" stroke="#0c0e14" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
+                                <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 256 256" fill="none" aria-hidden="true"><g fill="currentColor"><path d="M208 88h-56V32Z" opacity=".2"/><path d="m213.66 82.34l-56-56A8 8 0 0 0 152 24H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a8 8 0 0 0-2.34-5.66M160 51.31L188.69 80H160ZM200 216H56V40h88v48a8 8 0 0 0 8 8h48zm-42.34-61.66a8 8 0 0 1 0 11.32l-24 24a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L120 164.69V120a8 8 0 0 1 16 0v44.69l10.34-10.35a8 8 0 0 1 11.32 0"/></g></svg></span>
                                 <span class="mnu-tile-lbl">Solved PDF</span>
                               </button>
                               ${sol ? `
@@ -2449,7 +2449,7 @@
                             </button>
                             <div class="mnu-lec-tiles">
                               <button id="printWrittenPdfBtn" type="button" title="Download Solved Written & Complete Bank as PDF" class="mnu-tile-btn mnu-tile-solved focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
-                                <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".28" d="M5.5 2.75A2.25 2.25 0 0 0 3.25 5v14A2.25 2.25 0 0 0 5.5 21.25h7.15a5.75 5.75 0 0 1 6.1-8.8V8.8a2.25 2.25 0 0 0-.66-1.59l-3.8-3.8a2.25 2.25 0 0 0-1.59-.66H5.5Z"/><path fill="currentColor" opacity=".62" d="M13 2.9v4.1A1.75 1.75 0 0 0 14.75 8.75h4.1L13 2.9Z"/><path fill="currentColor" d="M7.25 10.5a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Zm0 3.25a.75.75 0 0 1 .75-.75h2.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Z"/><g class="dl-arrow-g"><circle cx="17.25" cy="17.25" r="4.75" fill="currentColor"/><path d="M15.15 17.3l1.35 1.35 2.7-2.8" stroke="#0c0e14" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
+                                <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 256 256" fill="none" aria-hidden="true"><g fill="currentColor"><path d="M208 88h-56V32Z" opacity=".2"/><path d="m213.66 82.34l-56-56A8 8 0 0 0 152 24H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a8 8 0 0 0-2.34-5.66M160 51.31L188.69 80H160ZM200 216H56V40h88v48a8 8 0 0 0 8 8h48zm-42.34-61.66a8 8 0 0 1 0 11.32l-24 24a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L120 164.69V120a8 8 0 0 1 16 0v44.69l10.34-10.35a8 8 0 0 1 11.32 0"/></g></svg></span>
                                 <span class="mnu-tile-lbl">Solved PDF</span>
                               </button>
                             </div>
@@ -2486,7 +2486,7 @@
                         ${mistakesCnt > 0 ? `
                           <div class="mnu-lec-tiles">
                             <button id="printMistakesPdfBtn" type="button" title="Download Solved Mistakes as PDF" class="mnu-tile-btn mnu-tile-solved focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
-                              <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".28" d="M5.5 2.75A2.25 2.25 0 0 0 3.25 5v14A2.25 2.25 0 0 0 5.5 21.25h7.15a5.75 5.75 0 0 1 6.1-8.8V8.8a2.25 2.25 0 0 0-.66-1.59l-3.8-3.8a2.25 2.25 0 0 0-1.59-.66H5.5Z"/><path fill="currentColor" opacity=".62" d="M13 2.9v4.1A1.75 1.75 0 0 0 14.75 8.75h4.1L13 2.9Z"/><path fill="currentColor" d="M7.25 10.5a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Zm0 3.25a.75.75 0 0 1 .75-.75h2.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Z"/><g class="dl-arrow-g"><circle cx="17.25" cy="17.25" r="4.75" fill="currentColor"/><path d="M15.15 17.3l1.35 1.35 2.7-2.8" stroke="#0c0e14" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
+                              <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 256 256" fill="none" aria-hidden="true"><g fill="currentColor"><path d="M208 88h-56V32Z" opacity=".2"/><path d="m213.66 82.34l-56-56A8 8 0 0 0 152 24H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a8 8 0 0 0-2.34-5.66M160 51.31L188.69 80H160ZM200 216H56V40h88v48a8 8 0 0 0 8 8h48zm-42.34-61.66a8 8 0 0 1 0 11.32l-24 24a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L120 164.69V120a8 8 0 0 1 16 0v44.69l10.34-10.35a8 8 0 0 1 11.32 0"/></g></svg></span>
                               <span class="mnu-tile-lbl">Solved PDF</span>
                             </button>
                             <button id="clearMistakesBtn" type="button" title="Clear all saved mistakes" class="mnu-tile-btn mnu-tile-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/75">
@@ -2624,7 +2624,7 @@
                               </button>
                             ` : ""}
                             <button type="button" data-print-lec="${lec.id}" title="Download Solved MCQs as PDF" class="print-lec-pdf-btn mnu-tile-btn mnu-tile-solved focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
-                              <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".28" d="M5.5 2.75A2.25 2.25 0 0 0 3.25 5v14A2.25 2.25 0 0 0 5.5 21.25h7.15a5.75 5.75 0 0 1 6.1-8.8V8.8a2.25 2.25 0 0 0-.66-1.59l-3.8-3.8a2.25 2.25 0 0 0-1.59-.66H5.5Z"/><path fill="currentColor" opacity=".62" d="M13 2.9v4.1A1.75 1.75 0 0 0 14.75 8.75h4.1L13 2.9Z"/><path fill="currentColor" d="M7.25 10.5a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Zm0 3.25a.75.75 0 0 1 .75-.75h2.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Z"/><g class="dl-arrow-g"><circle cx="17.25" cy="17.25" r="4.75" fill="currentColor"/><path d="M15.15 17.3l1.35 1.35 2.7-2.8" stroke="#0c0e14" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
+                              <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 256 256" fill="none" aria-hidden="true"><g fill="currentColor"><path d="M208 88h-56V32Z" opacity=".2"/><path d="m213.66 82.34l-56-56A8 8 0 0 0 152 24H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a8 8 0 0 0-2.34-5.66M160 51.31L188.69 80H160ZM200 216H56V40h88v48a8 8 0 0 0 8 8h48zm-42.34-61.66a8 8 0 0 1 0 11.32l-24 24a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L120 164.69V120a8 8 0 0 1 16 0v44.69l10.34-10.35a8 8 0 0 1 11.32 0"/></g></svg></span>
                               <span class="mnu-tile-lbl">Solved</span>
                             </button>
                             ${sol ? `
@@ -3292,17 +3292,20 @@
             <span class="mnu-q-watermark" aria-hidden="true">${String(qz.currentIndex + 1).padStart(2, "0")}</span>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="tabular-nums rounded-lg border border-amber-400/30 bg-amber-400/12 px-2.5 py-1 text-xs font-bold text-amber-200">
-                  Q${qz.currentIndex + 1} / ${total}
+                <span class="mnu-q-pill tabular-nums">
+                  <span class="mnu-q-dot" aria-hidden="true"></span>
+                  <span class="mnu-q-cur">Q${qz.currentIndex + 1}</span>
+                  <span class="mnu-q-sep">/</span>
+                  <span class="mnu-q-tot">${total}</span>
                 </span>
-                <span class="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-slate-300">
+                <span class="mnu-topic-pill">
                   ${escapeHtml(q.topic || "General")}
                 </span>
               </div>
 
               <div class="flex items-center gap-1.5">
-                <button id="waShareQBtn" type="button" title="Share question on WhatsApp" class="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/20 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
-                  <svg class="h-3.5 w-3.5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 005.72 1.46h.01c6.56 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43zm-8.47 18.31h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.46-4.44 9.9-9.87 9.9zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+                <button id="waShareQBtn" type="button" title="Share question on WhatsApp" class="mnu-lg-pill mnu-lg-emerald inline-flex min-h-[34px] items-center gap-1.5 px-3 py-1 text-xs font-bold text-emerald-200 transition-colors hover:bg-emerald-500/20 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 256 256" fill="none" aria-hidden="true"><g fill="currentColor"><path d="M128 32a96 96 0 0 0-83.11 144.07l-12.47 37.39a8 8 0 0 0 10.12 10.12l37.39-12.47A96 96 0 1 0 128 32m24 152a80 80 0 0 1-80-80a32 32 0 0 1 32-32l16 32l-12.32 18.47a48.2 48.2 0 0 0 25.85 25.85L152 136l32 16a32 32 0 0 1-32 32" opacity=".2"/><path d="m187.58 144.84l-32-16a8 8 0 0 0-8 .5l-14.69 9.8a40.55 40.55 0 0 1-16-16l9.8-14.69a8 8 0 0 0 .5-8l-16-32A8 8 0 0 0 104 64a40 40 0 0 0-40 40a88.1 88.1 0 0 0 88 88a40 40 0 0 0 40-40a8 8 0 0 0-4.42-7.16M152 176a72.08 72.08 0 0 1-72-72a24 24 0 0 1 19.29-23.54l11.48 23L101 118a8 8 0 0 0-.73 7.51a56.47 56.47 0 0 0 30.15 30.15A8 8 0 0 0 138 155l14.62-9.74l23 11.48A24 24 0 0 1 152 176M128 24a104 104 0 0 0-91.82 152.88l-11.35 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24m0 192a87.87 87.87 0 0 1-44.06-11.81a8 8 0 0 0-6.54-.67L40 216l12.47-37.4a8 8 0 0 0-.66-6.54A88 88 0 1 1 128 216"/></g></svg>
                   <span>Share</span>
                 </button>
                 <button id="flagBtn" type="button" aria-pressed="${isFlagged ? "true" : "false"}" class="min-h-[34px] rounded-lg border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75 ${isFlagged ? "border-amber-400/60 bg-amber-400/15 text-amber-200" : "border-white/10 bg-white/[0.04] text-slate-400 hover:text-white"}">
@@ -3546,7 +3549,7 @@
               ` : ""}
               <div class="mnu-res-grid">
                 <button id="printResultsPdfBtn" type="button" style="--rt-c:#f59e0b" class="mnu-res-tile">
-                  <span class="mnu-res-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".28" d="M5.5 2.75A2.25 2.25 0 0 0 3.25 5v14A2.25 2.25 0 0 0 5.5 21.25h7.15a5.75 5.75 0 0 1 6.1-8.8V8.8a2.25 2.25 0 0 0-.66-1.59l-3.8-3.8a2.25 2.25 0 0 0-1.59-.66H5.5Z"/><path fill="currentColor" opacity=".62" d="M13 2.9v4.1A1.75 1.75 0 0 0 14.75 8.75h4.1L13 2.9Z"/><path fill="currentColor" d="M7.25 10.5a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Zm0 3.25a.75.75 0 0 1 .75-.75h2.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Z"/><g class="dl-arrow-g"><circle cx="17.25" cy="17.25" r="4.75" fill="currentColor"/><path d="M15.15 17.3l1.35 1.35 2.7-2.8" stroke="#0c0e14" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
+                  <span class="mnu-res-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 256 256" fill="none" aria-hidden="true"><g fill="currentColor"><path d="M208 88h-56V32Z" opacity=".2"/><path d="m213.66 82.34l-56-56A8 8 0 0 0 152 24H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a8 8 0 0 0-2.34-5.66M160 51.31L188.69 80H160ZM200 216H56V40h88v48a8 8 0 0 0 8 8h48zm-42.34-61.66a8 8 0 0 1 0 11.32l-24 24a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L120 164.69V120a8 8 0 0 1 16 0v44.69l10.34-10.35a8 8 0 0 1 11.32 0"/></g></svg></span>
                   <span>Save PDF</span>
                 </button>
                 <button id="shareResultBtn" type="button" style="--rt-c:#10b981" class="mnu-res-tile">
