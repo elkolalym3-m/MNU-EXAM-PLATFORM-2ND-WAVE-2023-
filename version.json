@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-31-v19.44",
-  "build": "2026-12-31-v19.44",
-  "releasedAt": "2026-12-31T10:50:00+02:00",
-  "notes": "MNU v19.44 — Universal All-Phones/All-Browsers PDF & ZIP Downloads, Doctor Bank PDF Download Button & Removed Broken Exam PDF Buttons"
+  "version": "2026-12-31-v20.0",
+  "build": "2026-12-31-v20.0",
+  "releasedAt": "2026-12-31T12:15:00+02:00",
+  "notes": "MNU v20.0 \u2014 Self-Hosted Unbounded/Onest/Atkinson/IBM Plex Arabic Fonts, 60fps 3D Ambient Wave Canvas, Interactive 3D Perspective Tilt & Specular Spotlight, Circular Subject Progress Rings, Per-Subject color-mix() Liquid Glass, Smart Quick-Resume Hero, Question Watermark & Tactile Hold-to-Submit"
 }

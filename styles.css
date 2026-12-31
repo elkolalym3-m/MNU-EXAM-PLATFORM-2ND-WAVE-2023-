@@ -5145,11 +5145,6 @@ html[data-theme="light"] .mnu-dl-hud-track { background: rgba(15, 23, 42, 0.10);
   contain: layout paint style;
 }
 
-.pdf-page-card .pdf-render-canvas {
-  position: relative;
-  z-index: 1;
-}
-
 .pdf-page-card .pdf-lq-poster {
   position: absolute;
   inset: 0;
@@ -5161,3 +5156,464 @@ html[data-theme="light"] .mnu-dl-hud-track { background: rgba(15, 23, 42, 0.10);
   user-select: none;
   -webkit-user-select: none;
 }
+
+
+/* ============================================================================
+   MNU v20.0 — ULTRA-CRAFT SELF-HOSTED TYPOGRAPHY, 3D TILT, LIQUID GLASS & MOTION
+   Obsidian & Gold Royalty + Per-Subject Dynamic color-mix() + 60fps Tactile Feel
+   ============================================================================ */
+
+/* --- 1. Self-Hosted High-Craft Fonts (.woff2 — Zero External Latency, 100% Offline) --- */
+@font-face {
+  font-family: "Unbounded";
+  src: url("./fonts/unbounded-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Onest";
+  src: url("./fonts/onest-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("./fonts/atkinson-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("./fonts/atkinson-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("./fonts/plex-arabic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("./fonts/plex-arabic-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("./fonts/plex-arabic-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("./fonts/plex-arabic-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+/* --- 2. Upgraded Design Tokens & Spring Physics --- */
+:root {
+  --font-display: "Unbounded", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "Onest", "IBM Plex Sans Arabic", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-read: "Atkinson Hyperlegible", "Onest", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --spring-pop: cubic-bezier(0.3, 1.8, 0.5, 1);
+  --spring-snap: cubic-bezier(0.3, 2.1, 0.5, 1);
+  --spring-sheet: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --r-card: 30px;
+  --r-card-lg: 34px;
+  --r-option: 22px;
+  --r-dialog: 32px;
+}
+
+body {
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+/* Prevent Arabic letter breakage from negative English tracking */
+[dir="rtl"], [lang="ar"] {
+  letter-spacing: 0 !important;
+  font-family: "IBM Plex Sans Arabic", "Onest", system-ui, sans-serif;
+}
+
+.quiz-prose,
+.quiz-exp-text,
+.quiz-active-card p {
+  font-family: var(--font-read);
+}
+
+/* Fluid Hero Title */
+#homeHeroMasthead h1 {
+  font-size: clamp(1.35rem, 3.2vw, 2.35rem) !important;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+/* --- 3. Living 60fps 3D Ambient Canvas Backdrop --- */
+.mnu-ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.78;
+  transition: opacity 0.6s ease;
+}
+
+html[data-theme="light"] .mnu-ambient-canvas {
+  opacity: 0.55;
+}
+
+/* --- 4. Deep Squircle Radii, Layered Liquid Glass & Per-Subject color-mix() --- */
+.subject-card,
+#homeHeroMasthead,
+.mnu-next-card,
+.quiz-active-card,
+.quiz-peek-card {
+  border-radius: var(--r-card) !important;
+}
+
+.subject-accent-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--subject-accent, #d4af37) 34%, rgba(255, 255, 255, 0.12)) !important;
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--subject-accent, #d4af37) 18%, transparent), transparent 62%),
+    linear-gradient(155deg, color-mix(in srgb, var(--subject-accent, #d4af37) 11%, rgba(18, 22, 34, 0.84)), rgba(10, 12, 20, 0.90)) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--subject-accent, #d4af37) 30%, rgba(255, 255, 255, 0.16)),
+    0 22px 48px -28px color-mix(in srgb, var(--subject-accent, #d4af37) 42%, rgba(0, 0, 0, 0.85)) !important;
+  transition:
+    transform 0.34s var(--spring-pop),
+    box-shadow 0.34s ease,
+    border-color 0.28s ease !important;
+}
+
+.subject-accent-card:hover {
+  border-color: color-mix(in srgb, var(--subject-accent, #d4af37) 60%, rgba(255, 255, 255, 0.25)) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--subject-accent, #d4af37) 46%, rgba(255, 255, 255, 0.26)),
+    0 28px 56px -24px color-mix(in srgb, var(--subject-accent, #d4af37) 58%, rgba(0, 0, 0, 0.9)) !important;
+}
+
+.subject-accent-card:active {
+  transform: perspective(1100px) scale(0.968) !important;
+}
+
+/* Complete Light Mode Per-Subject Pastel Liquid Glass */
+html[data-theme="light"] .subject-accent-card {
+  border: 1px solid color-mix(in srgb, var(--subject-accent, #b5891c) 28%, rgba(255, 255, 255, 0.85)) !important;
+  background:
+    radial-gradient(110% 85% at 100% 0%, color-mix(in srgb, var(--subject-accent, #b5891c) 16%, transparent), transparent 64%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.92), color-mix(in srgb, var(--subject-accent, #b5891c) 7%, #f7f4ee)) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 20px 44px -26px color-mix(in srgb, var(--subject-accent, #b5891c) 34%, rgba(15, 18, 24, 0.16)) !important;
+}
+
+html[data-theme="light"] .subject-accent-card:hover {
+  border-color: color-mix(in srgb, var(--subject-accent, #b5891c) 52%, rgba(255, 255, 255, 0.9)) !important;
+}
+
+/* Subject Accent Dynamic Progress & Pills */
+.subject-accent-bar {
+  background: linear-gradient(90deg, var(--subject-accent, #d4af37), color-mix(in srgb, var(--subject-accent, #d4af37) 65%, #ffffff)) !important;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--subject-accent, #d4af37) 55%, transparent);
+}
+
+/* --- 5. True 3D Perspective Tilt + Specular Spotlight Glint --- */
+.mnu-tilt-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --glare: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+}
+
+.mnu-tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--glare);
+  background: radial-gradient(
+    320px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--subject-accent, #f7e39c) 24%, rgba(255, 255, 255, 0.22)),
+    transparent 65%
+  );
+  transition: opacity 0.32s ease;
+}
+
+html[data-theme="light"] .mnu-tilt-card::after {
+  background: radial-gradient(
+    320px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.58),
+    color-mix(in srgb, var(--subject-accent, #d4af37) 10%, transparent) 45%,
+    transparent 70%
+  );
+}
+
+.mnu-tilt-pop {
+  transform: translateZ(18px);
+}
+
+/* Diagonal Specular Glint Sweep on Featured Buttons & Badges */
+.mnu-glint-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.mnu-glint-sweep::before {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -65%;
+  width: 48%;
+  transform: skewX(-24deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  pointer-events: none;
+  animation: mnuV20Glint 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes mnuV20Glint {
+  0%, 62% { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
+  72% { opacity: 1; }
+  100% { transform: translateX(420%) skewX(-24deg); opacity: 0; }
+}
+
+/* --- 6. Circular SVG Progress Ring on Subject Cards --- */
+.mnu-sub-ring {
+  position: relative;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+}
+
+.mnu-sub-ring svg {
+  width: 56px;
+  height: 56px;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.mnu-sub-ring-track {
+  fill: none;
+  stroke: color-mix(in srgb, var(--subject-accent, #d4af37) 18%, rgba(255, 255, 255, 0.1));
+  stroke-width: 4.5;
+}
+
+html[data-theme="light"] .mnu-sub-ring-track {
+  stroke: color-mix(in srgb, var(--subject-accent, #b5891c) 16%, rgba(15, 18, 24, 0.08));
+}
+
+.mnu-sub-ring-fill {
+  fill: none;
+  stroke: var(--subject-accent, #d4af37);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--subject-accent, #d4af37) 65%, transparent));
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mnu-sub-ring-val {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .mnu-sub-ring-val {
+  color: #0f1218;
+}
+
+/* --- 7. Smart Hero Quick-Resume & Mastery Bar --- */
+.mnu-hero-actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.mnu-resume-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gold-core, #d4af37) 55%, rgba(255, 255, 255, 0.25));
+  background: linear-gradient(135deg, #f7e39c, #d4af37 60%, #b8891a);
+  color: #090b10;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 26px -10px rgba(212, 175, 55, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.25s var(--spring-pop), box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.mnu-resume-pill:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 32px -10px rgba(212, 175, 55, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.mnu-resume-pill:active {
+  transform: scale(0.95);
+}
+
+.mnu-mastery-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #e2e8f0;
+}
+
+html[data-theme="light"] .mnu-mastery-chip {
+  border-color: rgba(15, 18, 24, 0.1);
+  background: rgba(255, 255, 255, 0.75);
+  color: #1e293b;
+}
+
+/* --- 8. Magazine-Style Giant Question Watermark in Exam Room --- */
+.quiz-active-card {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--subject-accent, #d4af37) 30%, rgba(255, 255, 255, 0.10)) !important;
+}
+
+.mnu-q-watermark {
+  position: absolute;
+  right: 18px;
+  top: -8px;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-size: clamp(84px, 15vw, 146px);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--subject-accent, #d4af37);
+  opacity: 0.075;
+}
+
+html[data-theme="light"] .mnu-q-watermark {
+  opacity: 0.095;
+}
+
+.quiz-active-card > *:not(.mnu-q-watermark) {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- 9. Hold-to-Submit Tactile Liquid Fill Button --- */
+.mnu-hold-submit {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 999px !important;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.mnu-hold-submit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.55));
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.mnu-hold-submit.is-holding {
+  transform: scale(0.97);
+}
+
+.mnu-hold-submit.is-holding::before {
+  transform: scaleX(1);
+  transition: transform 0.55s linear;
+}
+
+/* --- 10. Blur-Scale Staggered Tile-In Entrance & Modal Sheets --- */
+@keyframes mnuV20TileIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.mnu-tile-enter {
+  animation: mnuV20TileIn 0.46s var(--spring-pop) var(--stagger, 0ms) both;
+}
+
+/* Countdown Units Upgrade */
+.mnu-cd-val {
+  font-family: var(--font-display) !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* --- 11. Accessibility & Low-Power Safety --- */
+@media (prefers-reduced-motion: reduce) {
+  .mnu-ambient-canvas { display: none !important; }
+  .mnu-tilt-card { transform: none !important; }
+  .mnu-tilt-card::after, .mnu-glint-sweep::before { display: none !important; }
+  .mnu-tile-enter { animation: none !important; opacity: 1 !important; filter: none !important; }
+}
+
+.perf-lite .mnu-ambient-canvas { display: none !important; }
+.perf-lite .mnu-tilt-card { transform: none !important; }
+.perf-lite .mnu-glint-sweep::before { animation: none !important; display: none !important; }

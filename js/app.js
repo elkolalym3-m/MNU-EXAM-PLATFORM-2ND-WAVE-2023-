@@ -6,8 +6,8 @@
   "use strict";
 
   const APP_RELEASE = null;
-  const APP_BUILD_ID = "2026-12-31-v19.44";
-  const ASSET_VER = "157";
+  const APP_BUILD_ID = "2026-12-31-v20.0";
+  const ASSET_VER = "156";
   const SUBJECT_ACCENTS = {
     "clinical-pharmacy-practice": "#f43f5e",
     "medical-microbiology": "#06b6d4",
@@ -28,9 +28,11 @@
     if (acc && acc !== "#d4af37") {
       rootEl.style.setProperty("--subject-accent", acc);
       rootEl.setAttribute("data-subject-accent", state.selectedSubjectId);
+      if (window.MNU_FX && window.MNU_FX.syncAmbientAccent) window.MNU_FX.syncAmbientAccent(acc);
     } else {
       rootEl.style.removeProperty("--subject-accent");
       rootEl.removeAttribute("data-subject-accent");
+      if (window.MNU_FX && window.MNU_FX.syncAmbientAccent) window.MNU_FX.syncAmbientAccent("#d4af37");
     }
   };
   const STORAGE_KEY = "mnu_2nd_wave_exam_progress_v2";
@@ -1949,7 +1951,7 @@
           type="button"
           data-subject-id="${sub.id}"
           style="--subject-accent:${subAccent}"
-          class="group subject-card subject-accent-card ${isDone ? "surface-obsidian opacity-85 hover:opacity-100" : "bento-featured gold-rim surface-gold"} surface-interactive ${isFullWidth ? "lg:col-span-2" : ""} flex flex-col justify-between rounded-3xl p-5 sm:p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75"
+          class="group subject-card subject-accent-card mnu-tilt-card ${isDone ? "surface-obsidian opacity-85 hover:opacity-100" : "bento-featured gold-rim surface-gold"} surface-interactive ${isFullWidth ? "lg:col-span-2" : ""} flex flex-col justify-between rounded-3xl p-5 sm:p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75"
         >
           <div class="flex items-center gap-4 sm:gap-5">
             ${renderUiIconBadge(sub.icon, "xl", subAccent)}
@@ -1978,16 +1980,22 @@
           </div>
 
           <div class="mt-5 flex items-center justify-between gap-4 border-t border-white/[0.10] pt-4">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between text-[11px]">
-                <span class="font-medium text-slate-400">Progress (${doneCnt}/${cnt})</span>
-                <span class="tabular-nums font-bold text-amber-300">${pct}%</span>
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="mnu-sub-ring mnu-tilt-pop" aria-label="${pct}% completed">
+                <svg viewBox="0 0 56 56" aria-hidden="true">
+                  <circle class="mnu-sub-ring-track" cx="28" cy="28" r="23" />
+                  <circle class="mnu-sub-ring-fill" cx="28" cy="28" r="23" stroke-dasharray="144.51" stroke-dashoffset="${(144.51 * (1 - pct / 100)).toFixed(2)}" />
+                </svg>
+                <span class="mnu-sub-ring-val">${pct}%</span>
               </div>
-              <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.10]">
-                <div class="subject-accent-bar h-full rounded-full transition-[width] duration-300" style="width: ${pct}%"></div>
+              <div class="min-w-0">
+                <div class="tabular-nums text-xs font-bold text-white">${doneCnt} / ${cnt} Done</div>
+                <div class="mt-1 h-1.5 w-24 sm:w-28 overflow-hidden rounded-full bg-white/[0.10]">
+                  <div class="subject-accent-bar h-full rounded-full transition-[width] duration-300" style="width: ${pct}%"></div>
+                </div>
               </div>
             </div>
-            <span class="${isDone ? "lec-glass-btn" : "lec-cta-gold"} shrink-0">
+            <span class="${isDone ? "lec-glass-btn" : "lec-cta-gold mnu-glint-sweep"} shrink-0">
               <span>${isDone ? "Review" : "Open Course"}</span>
               <span class="${isDone ? "inline-flex" : "lec-cta-arrow"}">
                 <svg width="13" height="13" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2004,9 +2012,18 @@
       <div class="${viewWrapCls()}">
         <!-- Royal Institutional Masthead (8 cols) & Compact Next Exam Card (4 cols) -->
         <section class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch">
-          <div id="homeHeroMasthead" class="sheen-card gold-rim surface-gold flex items-center rounded-3xl p-5 sm:p-7 lg:col-span-8">
-            <div class="flex items-center gap-4 sm:gap-6">
-              <div class="royal-crest-frame shrink-0">
+          ${(() => {
+            const totalUnlockedLecs = withSchedule.reduce((acc, x) => acc + (x.cnt > 0 ? x.cnt : 0), 0);
+            const totalDoneLecs = withSchedule.reduce((acc, x) => {
+              if (x.cnt <= 0) return acc;
+              const ids = getSubjectLectureIds(x.sub);
+              return acc + ids.filter((id) => progress.attempts[id] || (window.MNU_FX && window.MNU_FX.isLectureManuallyDone(id))).length;
+            }, 0);
+            const resumeTarget = (activeUpcoming[0] && activeUpcoming[0].sub) || (completedSubjects[0] && completedSubjects[0].sub) || null;
+            return `
+          <div id="homeHeroMasthead" class="sheen-card mnu-tilt-card gold-rim surface-gold flex items-center rounded-3xl p-5 sm:p-7 lg:col-span-8">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 w-full">
+              <div class="royal-crest-frame mnu-tilt-pop shrink-0 self-start sm:self-center">
                 <div class="royal-crest-inner">
                   <img
                     decoding="async"
@@ -2019,18 +2036,31 @@
                   />
                 </div>
               </div>
-              <div class="min-w-0">
+              <div class="min-w-0 flex-1">
                 <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-300/90 sm:text-[11px]">
                   Mansoura National University · PharmD Level 4
                 </p>
                 <h1 translate="no" class="mt-1.5 font-display text-xl font-bold tracking-[0.05em] text-white sm:text-3xl">
                   <span class="gold-gradient-text">MNU 2nd Wave 2023</span>
                 </h1>
+                <div class="mnu-hero-actions">
+                  ${resumeTarget ? `
+                    <button type="button" data-subject-id="${resumeTarget.id}" class="mnu-resume-pill mnu-glint-sweep">
+                      <span>Continue: ${escapeHtml(resumeTarget.name.split(" ").slice(0, 2).join(" "))}</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                    </button>
+                  ` : ""}
+                  <span class="mnu-mastery-chip">
+                    <span class="status-available-dot" aria-hidden="true"></span>
+                    <span>${totalDoneLecs}/${totalUnlockedLecs} Lectures Mastered</span>
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
+          </div>`;
+          })()}
 
-          <div class="sheen-card group surface-obsidian flex flex-col justify-between rounded-3xl p-4 sm:p-5 lg:col-span-4">
+          <div class="sheen-card mnu-tilt-card mnu-next-card group surface-obsidian flex flex-col justify-between rounded-3xl p-4 sm:p-5 lg:col-span-4">
             <div>
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-300/90">
@@ -3224,6 +3254,7 @@
             </div>
 
             <div class="quiz-active-card relative z-10 gold-rim surface-obsidian ${(qz._lastGlideIdx !== qz.currentIndex ? ((qz._lastGlideIdx = qz.currentIndex), qz._glideDir === "prev" ? "quiz-glide-prev" : "quiz-glide-next") : "")} rounded-3xl p-5 sm:p-7">
+            <span class="mnu-q-watermark" aria-hidden="true">${String(qz.currentIndex + 1).padStart(2, "0")}</span>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="tabular-nums rounded-lg border border-amber-400/30 bg-amber-400/12 px-2.5 py-1 text-xs font-bold text-amber-200">
@@ -3312,8 +3343,8 @@
                   <span>Next</span>${IC.right}
                 </button>
               ` : `
-                <button id="submitExamBtn" type="button" class="gold-btn min-h-[44px] rounded-xl px-6 py-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:text-sm">
-                  <span>Finish &amp; View Score</span>${IC.check}
+                <button id="submitExamBtn" type="button" title="Hold or click to finish exam" class="gold-btn mnu-hold-submit mnu-glint-sweep min-h-[46px] px-6 py-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:text-sm">
+                  <span>Hold to Finish</span>${IC.check}
                 </button>
               `}
             </div>
@@ -5221,7 +5252,11 @@
         ]
       );
     };
-    document.getElementById("submitExamBtn")?.addEventListener("click", promptSubmit);
+    const _subBtn = document.getElementById("submitExamBtn");
+      if (_subBtn) {
+        if (window.MNU_FX && window.MNU_FX.attachHoldSubmit) window.MNU_FX.attachHoldSubmit(_subBtn, promptSubmit);
+        else _subBtn.addEventListener("click", promptSubmit);
+      }
     document.getElementById("sideSubmitBtn")?.addEventListener("click", promptSubmit);
 
     document.querySelectorAll(".jump-q-btn").forEach((btn) => {
@@ -6927,6 +6962,7 @@
         if (!isFirstBootRender && !isInstantBack && state.view !== "quiz" && window.MNU_FX.mnuArrive) {
           window.MNU_FX.mnuArrive(appRootEl, 32);
         }
+        if (window.MNU_FX && window.MNU_FX.init3DTilt) window.MNU_FX.init3DTilt();
         const scheduleLens = () => {
           if (window.MNU_FX) window.MNU_FX.attachOpticalGlassLens();
         };
@@ -7052,7 +7088,7 @@
     };
   })();
 
-  // Silent Immediate Background PDF Pre-Cache into persistent mnu-pdfs-v7 (compressed 14.5 MB total, 2-way parallel)
+  // Silent Immediate Background PDF Pre-Cache into persistent mnu-pdfs-v5 (compressed 14.5 MB total, 2-way parallel)
   let _silentPdfCacheStarted = false;
   function startSilentPdfPrecache() {
     if (_silentPdfCacheStarted || typeof caches === "undefined" || !location.protocol.startsWith("http")) return;
@@ -7060,19 +7096,19 @@
     if (conn && (conn.saveData || conn.effectiveType === "slow-2g")) return;
     _silentPdfCacheStarted = true;
     const queue = [
-      "./pdfs/pharmacology-3/lec-02-thyroid.pdf?v=157",
-      "./pdfs/pharmacology-3/lec-05-protein-synthesis-aminoglycosides-macrolides.pdf?v=157",
-      "./pdfs/pharmacology-3/lec-08-cancer-chemotherapy.pdf?v=157",
-      "./pdfs/pharmacology-3/lec-03-chemotherapy-principles-penicillins.pdf?v=157",
-      "./pdfs/pharmacology-3/lec-07-antitb-antifungals.pdf?v=157",
-      "./pdfs/pharmacology-3/lec-04-cephalosporins-beta-lactams-polymyxins.pdf?v=157",
-      "./pdfs/pharmacology-3/lec-06-tetracyclines-quinolones-antifolates-uti.pdf?v=157",
-      "./pdfs/pharmacology-3/doctor-bank-pharmacology-3.pdf?v=157",
-      "./pdfs/pharmacology-3/lec-01-insulin-antidiabetic.pdf?v=157"
+      "./pdfs/pharmacology-3/lec-02-thyroid.pdf",
+      "./pdfs/pharmacology-3/lec-05-protein-synthesis-aminoglycosides-macrolides.pdf",
+      "./pdfs/pharmacology-3/lec-08-cancer-chemotherapy.pdf",
+      "./pdfs/pharmacology-3/lec-03-chemotherapy-principles-penicillins.pdf",
+      "./pdfs/pharmacology-3/lec-07-antitb-antifungals.pdf",
+      "./pdfs/pharmacology-3/lec-04-cephalosporins-beta-lactams-polymyxins.pdf",
+      "./pdfs/pharmacology-3/lec-06-tetracyclines-quinolones-antifolates-uti.pdf",
+      "./pdfs/pharmacology-3/doctor-bank-pharmacology-3.pdf",
+      "./pdfs/pharmacology-3/lec-01-insulin-antidiabetic.pdf"
     ];
     const run = async () => {
       try {
-        const cache = await caches.open("mnu-pdfs-v7");
+        const cache = await caches.open("mnu-pdfs-v5");
         let cursor = 0;
         const worker = async () => {
           while (cursor < queue.length) {
@@ -7084,7 +7120,7 @@
             const exists = await cache.match(abs);
             if (exists) continue;
             try {
-              const res = await fetch(abs, { priority: "low", cache: "no-cache" });
+              const res = await fetch(abs, { priority: "low" });
               if (res && res.status === 200) await cache.put(abs, res);
             } catch (e) {}
           }

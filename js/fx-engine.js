@@ -737,9 +737,225 @@
   /* ==========================================================================
      10. Initialize Global Hooks
      ========================================================================== */
+
+  /* ==========================================================================
+     10b. MNU v20.0 Living 60fps Ambient 3D Wave & Bokeh Canvas
+     ========================================================================== */
+  let _ambientAccentHex = "#d4af37";
+  let _ambientRunning = false;
+  let _ambientRaf = 0;
+
+  function hexToRgbTuple(hex) {
+    const clean = (hex || "#d4af37").replace("#", "").trim();
+    const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
+    const num = parseInt(full, 16);
+    if (Number.isNaN(num)) return [212, 175, 55];
+    return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+  }
+
+  function syncAmbientAccent(hex) {
+    const rootAcc = getComputedStyle(document.documentElement).getPropertyValue("--subject-accent").trim();
+    _ambientAccentHex = hex || rootAcc || "#d4af37";
+  }
+
+  function initAmbientCanvas() {
+    if (isReducedMotion() || isPerfLite()) return;
+    const canvas = document.getElementById("mnuAmbientCanvas");
+    if (!canvas || canvas.dataset.v20Bound) return;
+    canvas.dataset.v20Bound = "1";
+
+    const ctx = canvas.getContext("2d", { alpha: true });
+    if (!ctx) return;
+
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    let curRgb = hexToRgbTuple(_ambientAccentHex);
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    const orbs = Array.from({ length: 14 }, (_, i) => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 22 + Math.random() * 58,
+      vx: (Math.random() - 0.5) * 0.00018,
+      vy: (Math.random() - 0.5) * 0.00016,
+      phase: i * 0.72,
+      z: 0.4 + Math.random() * 0.8
+    }));
+
+    const draw = (t) => {
+      if (!_ambientRunning) return;
+      const targetRgb = hexToRgbTuple(_ambientAccentHex);
+      curRgb[0] += (targetRgb[0] - curRgb[0]) * 0.04;
+      curRgb[1] += (targetRgb[1] - curRgb[1]) * 0.04;
+      curRgb[2] += (targetRgb[2] - curRgb[2]) * 0.04;
+
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      ctx.clearRect(0, 0, w, h);
+
+      const time = t * 0.00038;
+      const r0 = Math.round(curRgb[0]);
+      const g0 = Math.round(curRgb[1]);
+      const b0 = Math.round(curRgb[2]);
+
+      // 3 Soft Luminous 3D Ribbons
+      for (let layer = 0; layer < 3; layer++) {
+        ctx.beginPath();
+        const baseY = h * (0.26 + layer * 0.24);
+        const amp = (28 + layer * 18) * (w < 640 ? 0.65 : 1);
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += Math.max(24, Math.floor(w / 28))) {
+          const nx = x / Math.max(1, w);
+          const y =
+            baseY +
+            Math.sin(nx * 4.2 + time * (1 + layer * 0.35) + layer * 1.7) * amp +
+            Math.cos(nx * 2.5 - time * 0.7 + layer) * (amp * 0.55);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, baseY - amp, 0, h);
+        const alphaTop = isLight ? (0.055 - layer * 0.012) : (0.095 - layer * 0.02);
+        grad.addColorStop(0, `rgba(${r0}, ${g0}, ${b0}, ${Math.max(0.015, alphaTop)})`);
+        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+
+      // Floating 3D Depth Bokeh Particles
+      for (let i = 0; i < orbs.length; i++) {
+        const o = orbs[i];
+        o.x = (o.x + o.vx + 1) % 1;
+        o.y = (o.y + o.vy + 1) % 1;
+        const px = o.x * w;
+        const py = o.y * h + Math.sin(time * 2 + o.phase) * 14 * o.z;
+        const rad = o.r * o.z;
+        const grd = ctx.createRadialGradient(px, py, 0, px, py, rad);
+        const a = (isLight ? 0.075 : 0.11) * o.z;
+        grd.addColorStop(0, `rgba(${r0}, ${g0}, ${b0}, ${a})`);
+        grd.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = grd;
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      _ambientRaf = requestAnimationFrame(draw);
+    };
+
+    const start = () => {
+      if (_ambientRunning || document.hidden || isReducedMotion() || isPerfLite()) return;
+      _ambientRunning = true;
+      _ambientRaf = requestAnimationFrame(draw);
+    };
+    const stop = () => {
+      _ambientRunning = false;
+      if (_ambientRaf) cancelAnimationFrame(_ambientRaf);
+    };
+
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    start();
+  }
+
+  /* ==========================================================================
+     10c. MNU v20.0 True 3D Perspective Tilt & Specular Glint Spotlight
+     ========================================================================== */
+  function init3DTilt() {
+    if (isReducedMotion() || isPerfLite()) return;
+    if (window.matchMedia && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    document.querySelectorAll(".mnu-tilt-card").forEach((card) => {
+      if (card.dataset.tiltBound) return;
+      card.dataset.tiltBound = "1";
+
+      const onMove = (ev) => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+        const py = Math.max(0, Math.min(1, (ev.clientY - rect.top) / rect.height));
+        const maxDeg = card.id === "homeHeroMasthead" ? 4.2 : 6.5;
+        const ry = ((px - 0.5) * 2 * maxDeg).toFixed(2);
+        const rx = ((0.5 - py) * 2 * maxDeg).toFixed(2);
+        card.style.setProperty("--rx", rx + "deg");
+        card.style.setProperty("--ry", ry + "deg");
+        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+        card.style.setProperty("--glare", "1");
+      };
+
+      const onLeave = () => {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+        card.style.setProperty("--glare", "0");
+      };
+
+      card.addEventListener("pointermove", onMove, { passive: true });
+      card.addEventListener("pointerleave", onLeave, { passive: true });
+    });
+  }
+
+  /* ==========================================================================
+     10d. MNU v20.0 Tactile Hold-to-Submit Handler (Prevents Accidental Submit)
+     ========================================================================== */
+  function attachHoldSubmit(btn, onConfirm) {
+    if (!btn || btn.dataset.holdSubmitBound || typeof onConfirm !== "function") return;
+    btn.dataset.holdSubmitBound = "1";
+    let timer = null;
+    let confirmedByHold = false;
+
+    const clearHold = () => {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      btn.classList.remove("is-holding");
+    };
+
+    btn.addEventListener("pointerdown", (ev) => {
+      if (ev.button && ev.button !== 0) return;
+      confirmedByHold = false;
+      btn.classList.add("is-holding");
+      timer = setTimeout(() => {
+        timer = null;
+        confirmedByHold = true;
+        btn.classList.remove("is-holding");
+        if (navigator.vibrate) try { navigator.vibrate(18); } catch (e) {}
+        onConfirm();
+      }, 550);
+    });
+
+    ["pointerup", "pointercancel", "pointerleave"].forEach((evt) =>
+      btn.addEventListener(evt, clearHold, { passive: true })
+    );
+
+    // Accessible click/keyboard fallback (prompts confirmation dialog normally)
+    btn.addEventListener("click", (ev) => {
+      if (confirmedByHold) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        confirmedByHold = false;
+        return;
+      }
+      onConfirm();
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initInteractiveLogo();
     initLivingIcons();
+    initAmbientCanvas();
+    init3DTilt();
   });
 
   // Expose unified FX API
@@ -765,6 +981,10 @@
     importFxProgress,
     attachLectureHoldHandlers,
     attachQuizSwipe,
-    downloadAllPdfsZip
+    downloadAllPdfsZip,
+    initAmbientCanvas,
+    syncAmbientAccent,
+    init3DTilt,
+    attachHoldSubmit
   };
 })();
