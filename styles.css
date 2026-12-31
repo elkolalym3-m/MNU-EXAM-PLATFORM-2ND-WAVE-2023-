@@ -6505,3 +6505,203 @@ html[data-theme="light"] .mnu-tile-btn:hover {
   border-color: color-mix(in srgb, var(--tile-c) 54%, rgba(15, 18, 24, 0.14)) !important;
   color: #0f172a !important;
 }
+
+
+/* ============================================================================
+   MNU v20.8 — ULTRA-SILKY SLOW BUTTER MOTION & ZERO PRIMITIVE BOXES GLOBALLY
+   ============================================================================ */
+
+:root {
+  --ease-butter: cubic-bezier(0.16, 1, 0.3, 1) !important;
+  --mnu-ease-silky: cubic-bezier(0.16, 1, 0.3, 1) !important;
+  --ease-velvet: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth !important;
+}
+
+/* 1. Soften EVERY card, container, and surface — zero harsh/primitive boxy edges */
+.surface-obsidian,
+.sheen-card,
+.forge-acc-item {
+  border-radius: 24px !important;
+  border-color: rgba(255, 255, 255, 0.075) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 18px 42px -24px rgba(0, 0, 0, 0.72) !important;
+  transition:
+    transform 0.62s var(--ease-butter),
+    border-color 0.52s var(--ease-velvet),
+    box-shadow 0.62s var(--ease-butter),
+    background 0.52s var(--ease-velvet) !important;
+}
+
+.forge-acc-item:hover {
+  border-color: rgba(232, 198, 112, 0.24) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 22px 46px -22px rgba(0, 0, 0, 0.80) !important;
+}
+
+/* Soften ALL remaining utility/pill/secondary buttons across Progress, Quiz, Modals, Search, Exam Setup */
+.gold-btn,
+.lec-glass-btn,
+.prog-open-sub-btn,
+.quiz-option-btn,
+.option-btn,
+.mode-card-btn,
+#backFromGiveNameBtn,
+#globalSearchBtn,
+#themeToggleBtn,
+#navHomeBtn,
+#navMistakesBtn,
+#navProgressBtn,
+.glass-nav-tab {
+  transition:
+    transform 0.54s var(--ease-butter),
+    background 0.48s var(--ease-velvet),
+    border-color 0.48s var(--ease-velvet),
+    color 0.42s var(--ease-velvet),
+    box-shadow 0.54s var(--ease-butter),
+    opacity 0.45s ease !important;
+}
+
+.prog-open-sub-btn,
+#backFromGiveNameBtn {
+  border-radius: 999px !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.075), rgba(14, 17, 26, 0.62)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+.prog-open-sub-btn:hover,
+#backFromGiveNameBtn:hover {
+  transform: translateY(-1.5px) !important;
+  border-color: rgba(212, 175, 55, 0.38) !important;
+}
+
+/* 2. Dreamy Slow Silky Accordions (0.68s butter-glide open & close) */
+.forge-acc-body {
+  transition:
+    grid-template-rows 0.68s var(--ease-butter),
+    opacity 0.56s var(--ease-velvet) !important;
+}
+.forge-acc-chev {
+  transition: transform 0.62s var(--ease-butter), color 0.42s ease !important;
+}
+.forge-acc-head {
+  transition: background 0.48s var(--ease-velvet) !important;
+}
+
+/* 3. Unhurried Silky View & Question Transitions */
+@keyframes mnuButterViewIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+#appMain > section,
+#appMain > div {
+  animation: mnuButterViewIn 0.64s var(--ease-butter) both;
+}
+
+/* Silky Quiz Option & Card Motion */
+.quiz-glide-next,
+.quiz-glide-prev {
+  animation-duration: 0.58s !important;
+  animation-timing-function: var(--ease-butter) !important;
+}
+.quiz-option-btn,
+.option-btn {
+  border-radius: 18px !important;
+}
+.quiz-option-btn:hover,
+.option-btn:hover {
+  transform: translateY(-1.5px) !important;
+}
+.quiz-option-btn:active,
+.option-btn:active {
+  transform: scale(0.986) !important;
+}
+
+/* 4. Velvety Modals, Drawers & Command Palette */
+.modal-backdrop,
+#cmdSearchOverlay,
+#pdfModal,
+#notifModal {
+  transition: opacity 0.48s var(--ease-butter), backdrop-filter 0.48s ease !important;
+}
+.modal-panel,
+#cmdSearchDialog {
+  border-radius: 26px !important;
+  transition: transform 0.58s var(--ease-butter), opacity 0.48s var(--ease-butter) !important;
+}
+
+/* 5. Silky Smooth Tile Cards, Primary CTAs, and Luminous Squircles */
+.mnu-lec-primary-cta {
+  transition:
+    transform 0.56s var(--ease-butter),
+    box-shadow 0.56s var(--ease-butter),
+    filter 0.45s ease !important;
+}
+.mnu-lec-primary-cta:hover {
+  transform: translateY(-2px) !important;
+}
+.mnu-lec-primary-cta:active {
+  transform: scale(0.984) !important;
+}
+.mnu-tile-btn {
+  transition:
+    transform 0.56s var(--ease-butter),
+    border-color 0.48s var(--ease-velvet),
+    background 0.48s var(--ease-velvet),
+    box-shadow 0.56s var(--ease-butter),
+    color 0.42s ease !important;
+}
+.mnu-tile-btn:active {
+  transform: scale(0.974) !important;
+}
+.mnu-tile-ic,
+.ui-icon-badge,
+.lec-glass-squircle {
+  transition:
+    transform 0.58s var(--ease-butter),
+    border-color 0.48s var(--ease-velvet),
+    box-shadow 0.58s var(--ease-butter) !important;
+}
+
+/* Mobile Bottom Glass Nav silky wave & tab glide */
+#mobileBottomNav .glass-nav-wave-svg,
+#mobileBottomNav .glass-nav-tab svg {
+  transition: transform 0.58s var(--ease-butter), color 0.42s ease !important;
+}
+
+/* Progress bars smooth slow fill */
+.mastery-fill {
+  transition: width 0.95s var(--ease-butter) !important;
+}
+
+/* Light Mode soft glass elevation */
+html[data-theme="light"] .surface-obsidian,
+html[data-theme="light"] .sheen-card,
+html[data-theme="light"] .forge-acc-item {
+  border-color: rgba(154, 114, 34, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 14px 32px -20px rgba(32, 24, 10, 0.14) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
