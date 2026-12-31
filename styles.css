@@ -6270,3 +6270,95 @@ html[data-theme="light"] .mnu-tile-ic { color: #a87616; }
   transform: translateY(-1px) scale(1.08);
   filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.38));
 }
+
+
+/* ============================================================================
+   MNU v20.4 — UNIFIED LUMINOUS GLASS SQUIRCLE ICONS (MATCHING EXAMS EVERYWHERE)
+   ============================================================================ */
+
+/* Make EVERY .ui-icon-badge across Home, Subject, Mistakes, Progress, Modals match .lec-glass-squircle */
+.ui-icon-badge,
+.ui-icon-badge.forge-icon-squircle {
+  position: relative !important;
+  border-radius: 15px !important;
+  color: var(--icon-accent, #f7e39c) !important;
+  background:
+    radial-gradient(circle at 30% 22%, color-mix(in srgb, var(--icon-accent, #d4af37) 36%, transparent) 0%, transparent 66%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.15) 0%, rgba(14, 18, 30, 0.58) 100%) !important;
+  border: 1px solid color-mix(in srgb, var(--icon-accent, #d4af37) 42%, rgba(255, 255, 255, 0.22)) !important;
+  box-shadow:
+    inset 0 1.25px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 10px 24px -10px color-mix(in srgb, var(--icon-accent, #d4af37) 45%, rgba(0, 0, 0, 0.65)) !important;
+  backdrop-filter: blur(16px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(190%) !important;
+  overflow: hidden !important;
+  transition: transform 0.45s var(--ease-butter, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.35s ease, box-shadow 0.45s ease !important;
+}
+.ui-icon-badge::after,
+.ui-icon-badge.forge-icon-squircle::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 1px 6px auto 6px !important;
+  height: 42% !important;
+  border-radius: 9999px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, transparent 100%) !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+}
+.ui-icon-badge svg.ui-icon-svg {
+  position: relative !important;
+  z-index: 1 !important;
+  filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--icon-accent, #d4af37) 48%, transparent)) !important;
+}
+.ui-icon-badge.ui-icon-xs { width: 34px !important; height: 34px !important; border-radius: 11px !important; }
+.ui-icon-badge.ui-icon-xs svg.ui-icon-svg { width: 18px !important; height: 18px !important; }
+.ui-icon-badge.ui-icon-sm { width: 42px !important; height: 42px !important; border-radius: 13px !important; }
+.ui-icon-badge.ui-icon-sm svg.ui-icon-svg { width: 22px !important; height: 22px !important; }
+.ui-icon-badge.ui-icon-md { width: 48px !important; height: 48px !important; border-radius: 15px !important; }
+.ui-icon-badge.ui-icon-md svg.ui-icon-svg { width: 25px !important; height: 25px !important; }
+.ui-icon-badge.ui-icon-lg { width: 54px !important; height: 54px !important; border-radius: 16px !important; }
+.ui-icon-badge.ui-icon-lg svg.ui-icon-svg { width: 28px !important; height: 28px !important; }
+.ui-icon-badge.ui-icon-xl { width: 58px !important; height: 58px !important; border-radius: 18px !important; }
+.ui-icon-badge.ui-icon-xl svg.ui-icon-svg { width: 30px !important; height: 30px !important; }
+
+/* Light mode luminous glass squircles */
+html[data-theme="light"] .ui-icon-badge,
+html[data-theme="light"] .ui-icon-badge.forge-icon-squircle {
+  background:
+    radial-gradient(circle at 30% 22%, color-mix(in srgb, var(--icon-accent, #b5831c) 24%, transparent) 0%, transparent 66%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(242, 236, 224, 0.85) 100%) !important;
+  border-color: color-mix(in srgb, var(--icon-accent, #b5831c) 38%, rgba(0, 0, 0, 0.08)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 8px 20px -10px color-mix(in srgb, var(--icon-accent, #b5831c) 32%, transparent) !important;
+}
+
+/* Danger / Clear frosted glass tile accent */
+.mnu-tile-danger .mnu-tile-ic { color: #fda4af !important; }
+.mnu-tile-danger:hover {
+  background: rgba(244, 63, 94, 0.14) !important;
+  border-color: rgba(251, 113, 133, 0.42) !important;
+  color: #fecdd3 !important;
+}
+
+/* Clean Subjects sleek frosted glass cards */
+.mnu-clean-sub-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.045) 0%, rgba(16, 18, 28, 0.52) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.085) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  transition: transform 0.42s var(--ease-butter, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.35s ease, background 0.35s ease !important;
+}
+.mnu-clean-sub-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(212, 175, 55, 0.36) !important;
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.09) 0%, rgba(18, 20, 30, 0.62) 100%) !important;
+}
+html[data-theme="light"] .mnu-clean-sub-card {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(154, 114, 34, 0.16) !important;
+}
+html[data-theme="light"] .mnu-clean-sub-card span.truncate {
+  color: #1c1810 !important;
+}
