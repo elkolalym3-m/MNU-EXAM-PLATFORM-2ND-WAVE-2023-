@@ -6704,3 +6704,11 @@ html[data-theme="light"] .forge-acc-item {
     scroll-behavior: auto !important;
   }
 }
+
+/* MNU v20.11 — Exact v20.2 Vibrant 4-Color Tile Palette */
+.mnu-tile-notes  { --tile-c: #38bdf8 !important; }
+.mnu-tile-slides { --tile-c: #a78bfa !important; }
+.mnu-tile-pdf    { --tile-c: #34d399 !important; }
+.mnu-tile-solved { --tile-c: #f59e0b !important; }
+.mnu-tile-review { --tile-c: #10b981 !important; }
+.mnu-tile-danger { --tile-c: #fb7185 !important; }
