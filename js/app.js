@@ -6,8 +6,8 @@
   "use strict";
 
   const APP_RELEASE = null;
-  const APP_BUILD_ID = "2026-12-31-v20.11";
-  const ASSET_VER = "167";
+  const APP_BUILD_ID = "2026-12-31-v20.12";
+  const ASSET_VER = "168";
   const SUBJECT_ACCENTS = {
     "clinical-pharmacy-practice": "#f43f5e",
     "medical-microbiology": "#06b6d4",
@@ -2356,7 +2356,7 @@
                                 </button>
                               ` : ""}
                               <button id="printDoctorBankPdfBtn" type="button" title="Download Solved Doctor Bank MCQs as PDF" class="mnu-tile-btn mnu-tile-solved focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
-                                <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".36" d="M6 2.75A2.25 2.25 0 0 0 3.75 5v14A2.25 2.25 0 0 0 6 21.25h12A2.25 2.25 0 0 0 20.25 19V9.25L14.25 2.75H6Z"/><g class="dl-arrow-g"><path fill="currentColor" d="M12 10.25a.9.9 0 0 1 .9.9v4.1l1.55-1.55a.9.9 0 1 1 1.27 1.27l-3.08 3.08a.9.9 0 0 1-1.28 0l-3.08-3.08a.9.9 0 0 1 1.27-1.27l1.55 1.55v-4.1a.9.9 0 0 1 .9-.9Z"/></g></svg></span>
+                                <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".28" d="M5.5 2.75A2.25 2.25 0 0 0 3.25 5v14A2.25 2.25 0 0 0 5.5 21.25h7.15a5.75 5.75 0 0 1 6.1-8.8V8.8a2.25 2.25 0 0 0-.66-1.59l-3.8-3.8a2.25 2.25 0 0 0-1.59-.66H5.5Z"/><path fill="currentColor" opacity=".62" d="M13 2.9v4.1A1.75 1.75 0 0 0 14.75 8.75h4.1L13 2.9Z"/><path fill="currentColor" d="M7.25 10.5a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Zm0 3.25a.75.75 0 0 1 .75-.75h2.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Z"/><g class="dl-arrow-g"><circle cx="17.25" cy="17.25" r="4.75" fill="currentColor"/><path d="M15.15 17.3l1.35 1.35 2.7-2.8" stroke="#0c0e14" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
                                 <span class="mnu-tile-lbl">Solved</span>
                               </button>
                               ${saved ? `
@@ -2409,7 +2409,7 @@
                             </button>
                             <div class="mnu-lec-tiles">
                               <button id="printFinalExamPdfBtn" type="button" title="Download Solved Final Exam as PDF" class="mnu-tile-btn mnu-tile-solved focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
-                                <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".36" d="M6 2.75A2.25 2.25 0 0 0 3.75 5v14A2.25 2.25 0 0 0 6 21.25h12A2.25 2.25 0 0 0 20.25 19V9.25L14.25 2.75H6Z"/><g class="dl-arrow-g"><path fill="currentColor" d="M12 10.25a.9.9 0 0 1 .9.9v4.1l1.55-1.55a.9.9 0 1 1 1.27 1.27l-3.08 3.08a.9.9 0 0 1-1.28 0l-3.08-3.08a.9.9 0 0 1 1.27-1.27l1.55 1.55v-4.1a.9.9 0 0 1 .9-.9Z"/></g></svg></span>
+                                <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".28" d="M5.5 2.75A2.25 2.25 0 0 0 3.25 5v14A2.25 2.25 0 0 0 5.5 21.25h7.15a5.75 5.75 0 0 1 6.1-8.8V8.8a2.25 2.25 0 0 0-.66-1.59l-3.8-3.8a2.25 2.25 0 0 0-1.59-.66H5.5Z"/><path fill="currentColor" opacity=".62" d="M13 2.9v4.1A1.75 1.75 0 0 0 14.75 8.75h4.1L13 2.9Z"/><path fill="currentColor" d="M7.25 10.5a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Zm0 3.25a.75.75 0 0 1 .75-.75h2.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Z"/><g class="dl-arrow-g"><circle cx="17.25" cy="17.25" r="4.75" fill="currentColor"/><path d="M15.15 17.3l1.35 1.35 2.7-2.8" stroke="#0c0e14" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
                                 <span class="mnu-tile-lbl">Solved PDF</span>
                               </button>
                               ${sol ? `
@@ -2449,7 +2449,7 @@
                             </button>
                             <div class="mnu-lec-tiles">
                               <button id="printWrittenPdfBtn" type="button" title="Download Solved Written & Complete Bank as PDF" class="mnu-tile-btn mnu-tile-solved focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
-                                <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".36" d="M6 2.75A2.25 2.25 0 0 0 3.75 5v14A2.25 2.25 0 0 0 6 21.25h12A2.25 2.25 0 0 0 20.25 19V9.25L14.25 2.75H6Z"/><g class="dl-arrow-g"><path fill="currentColor" d="M12 10.25a.9.9 0 0 1 .9.9v4.1l1.55-1.55a.9.9 0 1 1 1.27 1.27l-3.08 3.08a.9.9 0 0 1-1.28 0l-3.08-3.08a.9.9 0 0 1 1.27-1.27l1.55 1.55v-4.1a.9.9 0 0 1 .9-.9Z"/></g></svg></span>
+                                <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".28" d="M5.5 2.75A2.25 2.25 0 0 0 3.25 5v14A2.25 2.25 0 0 0 5.5 21.25h7.15a5.75 5.75 0 0 1 6.1-8.8V8.8a2.25 2.25 0 0 0-.66-1.59l-3.8-3.8a2.25 2.25 0 0 0-1.59-.66H5.5Z"/><path fill="currentColor" opacity=".62" d="M13 2.9v4.1A1.75 1.75 0 0 0 14.75 8.75h4.1L13 2.9Z"/><path fill="currentColor" d="M7.25 10.5a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Zm0 3.25a.75.75 0 0 1 .75-.75h2.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Z"/><g class="dl-arrow-g"><circle cx="17.25" cy="17.25" r="4.75" fill="currentColor"/><path d="M15.15 17.3l1.35 1.35 2.7-2.8" stroke="#0c0e14" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
                                 <span class="mnu-tile-lbl">Solved PDF</span>
                               </button>
                             </div>
@@ -2574,7 +2574,7 @@
                 lecSvg = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="5.2" fill="currentColor" opacity=".30" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M12 3.5v3.2M12 17.3v3.2M3.5 12h3.2M17.3 12h3.2M6 6l2.3 2.3M15.7 15.7L18 18M18 6l-2.3 2.3M8.3 15.7L6 18"/><circle cx="10.4" cy="11.2" r="1" fill="currentColor"/><circle cx="13.8" cy="13.2" r="1" fill="currentColor"/></svg>`;
               }
               return `
-                <div data-lec-hay="${escapeHtml(lecHay)}" data-lec-acc-id="${escapeHtml(lec.id)}" class="lec-card-item forge-acc-item surface-obsidian rounded-2xl ${lecHidden}">
+                <div data-lec-hay="${escapeHtml(lecHay)}" data-lec-acc-id="${escapeHtml(lec.id)}" class="lec-card-item forge-acc-item ${lecTone} surface-obsidian rounded-2xl ${lecHidden}">
                   <div class="forge-acc-head flex items-center gap-3 px-3.5 py-3 cursor-pointer select-none" role="button" tabindex="0" aria-expanded="false">
                     <div data-hold-lec="${escapeHtml(lec.id)}" role="button" tabindex="0" aria-pressed="${isLecDone ? "true" : "false"}" aria-label="${isLecDone ? "Completed" : "Mark completed"}: ${escapeHtml(lec.title)}" title="Hold to toggle completed" class="lec-glass-squircle ${lecTone} ${isLecDone ? "is-completed" : ""} shrink-0 select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
                       ${lecSvg}
@@ -2620,7 +2620,7 @@
                               </button>
                             ` : ""}
                             <button type="button" data-print-lec="${lec.id}" title="Download Solved MCQs as PDF" class="print-lec-pdf-btn mnu-tile-btn mnu-tile-solved focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
-                              <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".36" d="M6 2.75A2.25 2.25 0 0 0 3.75 5v14A2.25 2.25 0 0 0 6 21.25h12A2.25 2.25 0 0 0 20.25 19V9.25L14.25 2.75H6Z"/><g class="dl-arrow-g"><path fill="currentColor" d="M12 10.25a.9.9 0 0 1 .9.9v4.1l1.55-1.55a.9.9 0 1 1 1.27 1.27l-3.08 3.08a.9.9 0 0 1-1.28 0l-3.08-3.08a.9.9 0 0 1 1.27-1.27l1.55 1.55v-4.1a.9.9 0 0 1 .9-.9Z"/></g></svg></span>
+                              <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".28" d="M5.5 2.75A2.25 2.25 0 0 0 3.25 5v14A2.25 2.25 0 0 0 5.5 21.25h7.15a5.75 5.75 0 0 1 6.1-8.8V8.8a2.25 2.25 0 0 0-.66-1.59l-3.8-3.8a2.25 2.25 0 0 0-1.59-.66H5.5Z"/><path fill="currentColor" opacity=".62" d="M13 2.9v4.1A1.75 1.75 0 0 0 14.75 8.75h4.1L13 2.9Z"/><path fill="currentColor" d="M7.25 10.5a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Zm0 3.25a.75.75 0 0 1 .75-.75h2.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Z"/><g class="dl-arrow-g"><circle cx="17.25" cy="17.25" r="4.75" fill="currentColor"/><path d="M15.15 17.3l1.35 1.35 2.7-2.8" stroke="#0c0e14" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
                               <span class="mnu-tile-lbl">Solved</span>
                             </button>
                             ${sol ? `
@@ -3543,7 +3543,7 @@
               ` : ""}
               <div class="mnu-res-grid">
                 <button id="printResultsPdfBtn" type="button" style="--rt-c:#f59e0b" class="mnu-res-tile">
-                  <span class="mnu-res-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".36" d="M6 2.75A2.25 2.25 0 0 0 3.75 5v14A2.25 2.25 0 0 0 6 21.25h12A2.25 2.25 0 0 0 20.25 19V9.25L14.25 2.75H6Z"/><g class="dl-arrow-g"><path fill="currentColor" d="M12 10.25a.9.9 0 0 1 .9.9v4.1l1.55-1.55a.9.9 0 1 1 1.27 1.27l-3.08 3.08a.9.9 0 0 1-1.28 0l-3.08-3.08a.9.9 0 0 1 1.27-1.27l1.55 1.55v-4.1a.9.9 0 0 1 .9-.9Z"/></g></svg></span>
+                  <span class="mnu-res-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".28" d="M5.5 2.75A2.25 2.25 0 0 0 3.25 5v14A2.25 2.25 0 0 0 5.5 21.25h7.15a5.75 5.75 0 0 1 6.1-8.8V8.8a2.25 2.25 0 0 0-.66-1.59l-3.8-3.8a2.25 2.25 0 0 0-1.59-.66H5.5Z"/><path fill="currentColor" opacity=".62" d="M13 2.9v4.1A1.75 1.75 0 0 0 14.75 8.75h4.1L13 2.9Z"/><path fill="currentColor" d="M7.25 10.5a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Zm0 3.25a.75.75 0 0 1 .75-.75h2.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Z"/><g class="dl-arrow-g"><circle cx="17.25" cy="17.25" r="4.75" fill="currentColor"/><path d="M15.15 17.3l1.35 1.35 2.7-2.8" stroke="#0c0e14" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
                   <span>Save PDF</span>
                 </button>
                 <button id="shareResultBtn" type="button" style="--rt-c:#10b981" class="mnu-res-tile">
