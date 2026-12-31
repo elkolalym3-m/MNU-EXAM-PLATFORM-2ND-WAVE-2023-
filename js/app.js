@@ -6,8 +6,8 @@
   "use strict";
 
   const APP_RELEASE = null;
-  const APP_BUILD_ID = "2026-12-31-v20.0";
-  const ASSET_VER = "156";
+  const APP_BUILD_ID = "2026-12-31-v20.2";
+  const ASSET_VER = "158";
   const SUBJECT_ACCENTS = {
     "clinical-pharmacy-practice": "#f43f5e",
     "medical-microbiology": "#06b6d4",
@@ -1991,7 +1991,7 @@
               <div class="min-w-0">
                 <div class="tabular-nums text-xs font-bold text-white">${doneCnt} / ${cnt} Done</div>
                 <div class="mt-1 h-1.5 w-24 sm:w-28 overflow-hidden rounded-full bg-white/[0.10]">
-                  <div class="subject-accent-bar h-full rounded-full transition-[width] duration-300" style="width: ${pct}%"></div>
+                  <div class="subject-accent-bar h-full rounded-full transition-[width] duration-500" style="width: ${pct}%"></div>
                 </div>
               </div>
             </div>
@@ -2021,40 +2021,38 @@
             }, 0);
             const resumeTarget = (activeUpcoming[0] && activeUpcoming[0].sub) || (completedSubjects[0] && completedSubjects[0].sub) || null;
             return `
-          <div id="homeHeroMasthead" class="sheen-card mnu-tilt-card gold-rim surface-gold flex items-center rounded-3xl p-5 sm:p-7 lg:col-span-8">
-            <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 w-full">
-              <div class="royal-crest-frame mnu-tilt-pop shrink-0 self-start sm:self-center">
-                <div class="royal-crest-inner">
+          <div id="homeHeroMasthead" class="sheen-card mnu-tilt-card gold-rim surface-gold flex items-center rounded-3xl p-4 sm:p-6 lg:col-span-8">
+            <div class="mnu-hero-stack">
+              <div class="mnu-hero-capsule mnu-tilt-pop">
+                <div class="mnu-hero-capsule-inner">
                   <img
                     decoding="async"
                     fetchpriority="high"
                     src="${MNU_LOGO_URI}"
                     alt="MNU 2nd Wave 2023 Crest"
-                    width="92"
-                    height="92"
-                    class="h-[72px] w-[72px] rounded-full bg-[#050609] object-cover sm:h-[90px] sm:w-[90px]"
+                    width="74"
+                    height="74"
+                    class="mnu-hero-crest-img"
                   />
+                  <div class="mnu-hero-brand">
+                    <p class="mnu-hero-eyebrow">Mansoura National University · PharmD L4</p>
+                    <h1 translate="no" class="mnu-hero-title">
+                      <span class="gold-gradient-text">MNU 2nd Wave 2023</span>
+                    </h1>
+                  </div>
                 </div>
               </div>
-              <div class="min-w-0 flex-1">
-                <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-300/90 sm:text-[11px]">
-                  Mansoura National University · PharmD Level 4
-                </p>
-                <h1 translate="no" class="mt-1.5 font-display text-xl font-bold tracking-[0.05em] text-white sm:text-3xl">
-                  <span class="gold-gradient-text">MNU 2nd Wave 2023</span>
-                </h1>
-                <div class="mnu-hero-actions">
-                  ${resumeTarget ? `
-                    <button type="button" data-subject-id="${resumeTarget.id}" class="mnu-resume-pill mnu-glint-sweep">
-                      <span>Continue: ${escapeHtml(resumeTarget.name.split(" ").slice(0, 2).join(" "))}</span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-                    </button>
-                  ` : ""}
-                  <span class="mnu-mastery-chip">
-                    <span class="status-available-dot" aria-hidden="true"></span>
-                    <span>${totalDoneLecs}/${totalUnlockedLecs} Lectures Mastered</span>
-                  </span>
-                </div>
+              <div class="mnu-hero-actions">
+                ${resumeTarget ? `
+                  <button type="button" data-subject-id="${resumeTarget.id}" class="mnu-resume-pill mnu-glint-sweep">
+                    <span>Continue: ${escapeHtml(resumeTarget.name.split(" ").slice(0, 2).join(" "))}</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".22"/><path fill="currentColor" d="M12.47 8.47a.75.75 0 0 1 1.06 0l3 3a.75.75 0 0 1 0 1.06l-3 3a.75.75 0 1 1-1.06-1.06l1.72-1.72H8a.75.75 0 0 1 0-1.5h6.19l-1.72-1.72a.75.75 0 0 1 0-1.06Z"/></svg>
+                  </button>
+                ` : ""}
+                <span class="mnu-mastery-chip">
+                  <span class="status-available-dot" aria-hidden="true"></span>
+                  <span>${totalDoneLecs}/${totalUnlockedLecs} Mastered</span>
+                </span>
               </div>
             </div>
           </div>`;
@@ -2576,32 +2574,35 @@
                   <div class="forge-acc-body" aria-hidden="true">
                     <div class="forge-acc-inner">
                       <div class="forge-acc-content border-t border-white/[0.07] px-3.5 pb-3.5 pt-3">
-                        <div class="grid grid-cols-2 gap-2">
-                          ${hasNotes ? `
-                            <button type="button" data-study-lec="${lec.id}" class="open-study-btn lec-glass-btn lec-glass-notes min-h-[38px] text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
-                              <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M4.72718 2.73332C5.03258 2.42535 5.46135 2.22456 6.27103 2.11478C7.10452 2.00177 8.2092 2 9.7931 2H14.2069C15.7908 2 16.8955 2.00177 17.729 2.11478C18.5387 2.22456 18.9674 2.42535 19.2728 2.73332C19.5782 3.0413 19.7773 3.47368 19.8862 4.2902C19.9982 5.13073 20 6.24474 20 7.84202L20 18H7.42598C6.34236 18 5.96352 18.0057 5.67321 18.0681C5.15982 18.1785 4.71351 18.4151 4.38811 18.7347C4.27837 18.8425 4.22351 18.8964 4.09696 19.2397C4.02435 19.4367 4 19.5687 4 19.7003V7.84202C4 6.24474 4.00176 5.13073 4.11382 4.2902C4.22268 3.47368 4.42179 3.0413 4.72718 2.73332Z" opacity=".5"/><path fill="currentColor" d="M20.0003 18C19.9985 18.4741 19.9931 18.8868 19.9759 19.25H8.00027C7.58605 19.25 7.25027 19.5858 7.25027 20C7.25027 20.4142 7.58605 20.75 8.00027 20.75H19.7385C19.625 21.0517 19.4704 21.2539 19.2708 21.4141C18.9642 21.66 18.5336 21.8205 17.721 21.9082C16.8843 21.9984 15.7755 22 14.1858 22H9.75515C8.16514 22 7.05572 21.9985 6.21902 21.9082C5.40635 21.8205 4.97576 21.6601 4.66921 21.4141C4.36282 21.1681 4.16325 20.8228 4.05398 20.1709C4.04579 20.122 4.0376 20.0717 4.03054 20.0205C3.99045 19.7292 3.9704 19.5826 4.09695 19.2393C4.22339 18.8962 4.2783 18.8421 4.38796 18.7344C4.71328 18.4149 5.15989 18.1788 5.67312 18.0684C5.96341 18.0059 6.34258 18 7.42605 18H20.0003Z"/><path fill="currentColor" d="M13.0003 9.75C13.4145 9.75 13.7503 10.0858 13.7503 10.5C13.7503 10.9142 13.4145 11.25 13.0003 11.25H8.00027C7.58605 11.25 7.25027 10.9142 7.25027 10.5C7.25027 10.0858 7.58605 9.75 8.00027 9.75H13.0003Z"/><path fill="currentColor" d="M16.0003 6.25C16.4145 6.25 16.7503 6.58579 16.7503 7C16.7503 7.41421 16.4145 7.75 16.0003 7.75H8.00027C7.58605 7.75 7.25027 7.41421 7.25027 7C7.25027 6.58579 7.58605 6.25 8.00027 6.25H16.0003Z"/></svg>
-                              <span>Notes</span>
-                            </button>
-                          ` : ""}
-                          ${lec.pdfUrl ? `
-                            <div class="pdf-split-pill inline-flex min-h-[38px] items-stretch overflow-hidden rounded-xl">
-                              <button type="button" data-pdf-url="${escapeHtml(lec.pdfUrl)}" data-pdf-title="${escapeHtml(lec.title)}" title="Read Lecture PDF inside platform" class="view-pdf-btn flex-1 inline-flex items-center justify-center gap-1 px-2 py-1.5 text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
-                                <svg width="15" height="15" class="h-3.5 w-3.5 shrink-0 pro-ic-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M4 10.5V2.75H20V10.5C20 13.5641 20 15.0962 18.9958 16.0481C17.9916 17 16.3753 17 13.1429 17H12.75H11.25H10.8571C7.62465 17 6.00841 17 5.00421 16.0481C4 15.0962 4 13.5641 4 10.5Z" opacity=".5"/><path fill="currentColor" d="M12.75 17V20.5361L14.3359 21.3291C14.7061 21.5144 14.8558 21.9646 14.6709 22.335C14.4857 22.7054 14.0355 22.8559 13.665 22.6709L12 21.8389L10.3359 22.6709C9.96545 22.8561 9.51434 22.7054 9.3291 22.335C9.14421 21.9646 9.29471 21.5143 9.66504 21.3291L11.25 20.5361V17H12.75Z"/><path fill="currentColor" d="M22 1.25C22.4142 1.25 22.75 1.58579 22.75 2C22.75 2.41421 22.4142 2.75 22 2.75H2C1.58579 2.75 1.25 2.41421 1.25 2C1.25 1.58579 1.58579 1.25 2 1.25H22Z"/></svg>
-                                <span>Slides</span>
-                              </button>
-                              <button type="button" data-pdf-url="${escapeHtml(lec.pdfUrl)}" data-pdf-name="${escapeHtml(lec.pdfUrl.split("/").pop())}" title="Download Lecture PDF" aria-label="Download Lecture PDF" class="download-pdf-btn inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-[11px] font-extrabold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
-                                <svg width="14" height="14" class="shrink-0 pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".32" d="M4.5 15.25C4.5 14.56 5.06 14 5.75 14H18.25C18.94 14 19.5 14.56 19.5 15.25V17.5C19.5 19.43 17.93 21 16 21H8C6.07 21 4.5 19.43 4.5 17.5V15.25Z"/><path fill="currentColor" d="M5.75 17.75C5.75 18.44 6.31 19 7 19H17C17.69 19 18.25 18.44 18.25 17.75V16.75C18.25 16.34 18.59 16 19 16C19.41 16 19.75 16.34 19.75 16.75V17.75C19.75 19.27 18.52 20.5 17 20.5H7C5.48 20.5 4.25 19.27 4.25 17.75V16.75C4.25 16.34 4.59 16 5 16C5.41 16 5.75 16.34 5.75 16.75V17.75Z"/><g class="dl-arrow-g"><path fill="currentColor" d="M12 3C12.55 3 13 3.45 13 4V11.59L15.29 9.3C15.68 8.91 16.31 8.91 16.7 9.3C17.09 9.69 17.09 10.32 16.7 10.71L12.71 14.7C12.32 15.09 11.69 15.09 11.3 14.7L7.3 10.71C6.91 10.32 6.91 9.69 7.3 9.3C7.69 8.91 8.32 8.91 8.71 9.3L11 11.59V4C11 3.45 11.45 3 12 3Z"/></g></svg>
-                                <span>PDF</span>
-                              </button>
-                            </div>
-                          ` : ""}
-                          <button type="button" data-lec-id="${lec.id}" class="start-lec-btn lec-cta-gold min-h-[38px] text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
-                            <span>${saved ? `Continue Q${saved.currentIndex + 1}` : sol ? "Retake" : "Start Exam"}</span>
-                            <span class="lec-cta-arrow">
-                              <svg width="12" height="12" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+                        <div class="mnu-lec-dock">
+                          <button type="button" data-lec-id="${lec.id}" class="start-lec-btn mnu-lec-primary-cta mnu-glint-sweep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+                            <span>${saved ? `Continue Exam (Q${saved.currentIndex + 1})` : sol ? "Retake Exam" : "Start Exam"}</span>
+                            <span class="mnu-lec-cta-orb" aria-hidden="true">
+                              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M12.47 7.47a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H6.5a.75.75 0 0 1 0-1.5h8.69l-2.72-2.72a.75.75 0 0 1 0-1.06Z"/></svg>
                             </span>
                           </button>
-                          <button type="button" data-print-lec="${lec.id}" title="Download Solved Exam PDF" class="print-lec-pdf-btn mnu-dl-gold-ui inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-extrabold transition-all active:scale-[0.97]"><svg width="15" height="15" class="shrink-0 pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".28" d="M6 2.75A2.25 2.25 0 0 0 3.75 5v14A2.25 2.25 0 0 0 6 21.25h12A2.25 2.25 0 0 0 20.25 19V9.25L14.25 2.75H6Z"/><path fill="currentColor" d="M14 2.75v4.5a2 2 0 0 0 2 2h4.25L14 2.75Z" opacity=".55"/><g class="dl-arrow-g"><path fill="currentColor" d="M12 10.25a.9.9 0 0 1 .9.9v4.1l1.55-1.55a.9.9 0 1 1 1.27 1.27l-3.08 3.08a.9.9 0 0 1-1.28 0l-3.08-3.08a.9.9 0 0 1 1.27-1.27l1.55 1.55v-4.1a.9.9 0 0 1 .9-.9Z"/></g></svg><span>Solved PDF</span></button>
+                          <div class="mnu-lec-tiles">
+                            ${hasNotes ? `
+                              <button type="button" data-study-lec="${lec.id}" style="--tile-c:#38bdf8" class="open-study-btn mnu-lec-tile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
+                                <span class="mnu-lec-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M4.72718 2.73332C5.03258 2.42535 5.46135 2.22456 6.27103 2.11478C7.10452 2.00177 8.2092 2 9.7931 2H14.2069C15.7908 2 16.8955 2.00177 17.729 2.11478C18.5387 2.22456 18.9674 2.42535 19.2728 2.73332C19.5782 3.0413 19.7773 3.47368 19.8862 4.2902C19.9982 5.13073 20 6.24474 20 7.84202L20 18H7.42598C6.34236 18 5.96352 18.0057 5.67321 18.0681C5.15982 18.1785 4.71351 18.4151 4.38811 18.7347C4.27837 18.8425 4.22351 18.8964 4.09696 19.2397C4.02435 19.4367 4 19.5687 4 19.7003V7.84202C4 6.24474 4.00176 5.13073 4.11382 4.2902C4.22268 3.47368 4.42179 3.0413 4.72718 2.73332Z" opacity=".48"/><path fill="currentColor" d="M20.0003 18C19.9985 18.4741 19.9931 18.8868 19.9759 19.25H8.00027C7.58605 19.25 7.25027 19.5858 7.25027 20C7.25027 20.4142 7.58605 20.75 8.00027 20.75H19.7385C19.625 21.0517 19.4704 21.2539 19.2708 21.4141C18.9642 21.66 18.5336 21.8205 17.721 21.9082C16.8843 21.9984 15.7755 22 14.1858 22H9.75515C8.16514 22 7.05572 21.9985 6.21902 21.9082C5.40635 21.8205 4.97576 21.6601 4.66921 21.4141C4.36282 21.1681 4.16325 20.8228 4.05398 20.1709C4.04579 20.122 4.0376 20.0717 4.03054 20.0205C3.99045 19.7292 3.9704 19.5826 4.09695 19.2393C4.22339 18.8962 4.2783 18.8421 4.38796 18.7344C4.71328 18.4149 5.15989 18.1788 5.67312 18.0684C5.96341 18.0059 6.34258 18 7.42605 18H20.0003Z"/></svg></span>
+                                <span>Notes</span>
+                              </button>
+                            ` : ""}
+                            ${lec.pdfUrl ? `
+                              <button type="button" data-pdf-url="${escapeHtml(lec.pdfUrl)}" data-pdf-title="${escapeHtml(lec.title)}" title="Read Lecture PDF inside platform" style="--tile-c:#a78bfa" class="view-pdf-btn mnu-lec-tile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
+                                <span class="mnu-lec-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M4 10.5V2.75H20V10.5C20 13.5641 20 15.0962 18.9958 16.0481C17.9916 17 16.3753 17 13.1429 17H10.8571C7.62465 17 6.00841 17 5.00421 16.0481C4 15.0962 4 13.5641 4 10.5Z" opacity=".48"/><path fill="currentColor" d="M12.75 17V20.5361L14.3359 21.3291C14.7061 21.5144 14.8558 21.9646 14.6709 22.335C14.4857 22.7054 14.0355 22.8559 13.665 22.6709L12 21.8389L10.3359 22.6709C9.96545 22.8561 9.51434 22.7054 9.3291 22.335C9.14421 21.9646 9.29471 21.5143 9.66504 21.3291L11.25 20.5361V17H12.75Z"/><path fill="currentColor" d="M22 1.25C22.4142 1.25 22.75 1.58579 22.75 2C22.75 2.41421 22.4142 2.75 22 2.75H2C1.58579 2.75 1.25 2.41421 1.25 2C1.25 1.58579 1.58579 1.25 2 1.25H22Z"/></svg></span>
+                                <span>Slides</span>
+                              </button>
+                              <button type="button" data-pdf-url="${escapeHtml(lec.pdfUrl)}" data-pdf-name="${escapeHtml(lec.pdfUrl.split("/").pop())}" title="Download Lecture PDF" style="--tile-c:#34d399" class="download-pdf-btn mnu-lec-tile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
+                                <span class="mnu-lec-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path fill="currentColor" opacity=".36" d="M4.5 15.25C4.5 14.56 5.06 14 5.75 14H18.25C18.94 14 19.5 14.56 19.5 15.25V17.5C19.5 19.43 17.93 21 16 21H8C6.07 21 4.5 19.43 4.5 17.5V15.25Z"/><path fill="currentColor" d="M12 3C12.55 3 13 3.45 13 4V11.59L15.29 9.3C15.68 8.91 16.31 8.91 16.7 9.3C17.09 9.69 17.09 10.32 16.7 10.71L12.71 14.7C12.32 15.09 11.69 15.09 11.3 14.7L7.3 10.71C6.91 10.32 6.91 9.69 7.3 9.3C7.69 8.91 8.32 8.91 8.71 9.3L11 11.59V4C11 3.45 11.45 3 12 3Z"/></svg></span>
+                                <span>PDF</span>
+                              </button>
+                            ` : ""}
+                            <button type="button" data-print-lec="${lec.id}" title="Download Solved Exam PDF" style="--tile-c:#f59e0b" class="print-lec-pdf-btn mnu-lec-tile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
+                              <span class="mnu-lec-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path fill="currentColor" opacity=".36" d="M6 2.75A2.25 2.25 0 0 0 3.75 5v14A2.25 2.25 0 0 0 6 21.25h12A2.25 2.25 0 0 0 20.25 19V9.25L14.25 2.75H6Z"/><path fill="currentColor" d="M12 10.25a.9.9 0 0 1 .9.9v4.1l1.55-1.55a.9.9 0 1 1 1.27 1.27l-3.08 3.08a.9.9 0 0 1-1.28 0l-3.08-3.08a.9.9 0 0 1 1.27-1.27l1.55 1.55v-4.1a.9.9 0 0 1 .9-.9Z"/></svg></span>
+                              <span>Solved</span>
+                            </button>
+                          </div>
                         </div>
 
                         ${extra || sol || extraSol || saved || extraSaved ? `
@@ -3470,55 +3471,63 @@
 
     return `
       <div class="${viewWrapCls()} mx-auto max-w-4xl">
-        <div class="sheen-card gold-rim surface-gold rounded-3xl p-6 sm:p-8">
-          <div class="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
-            <div class="flex flex-col items-center gap-5 sm:flex-row">
-              <div class="relative h-32 w-32 shrink-0">
-                <svg class="h-full w-full -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
-                  <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.08)" stroke-width="9" fill="none" />
-                  <circle cx="60" cy="60" r="52" stroke="${ringColor}" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" />
-                </svg>
-                <div class="tabular-nums absolute inset-0 flex flex-col items-center justify-center">
-                  <span class="text-2xl font-extrabold text-white">${pct}%</span>
-                  <span class="text-[11px] font-semibold text-slate-400">${correct}/${total}</span>
-                </div>
-              </div>
-
-              <div class="text-center sm:text-left">
-                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300/90">${verdict}</p>
-                <h1 class="mt-1.5 text-xl font-extrabold text-white sm:text-2xl">${escapeHtml(qz.title)}</h1>
-                ${qz.completedAt ? `<p class="mt-1 text-[11px] font-medium text-emerald-300/85">✓ Saved on this device • ${formatSafeSessionDate(qz.completedAt)}</p>` : ""}
-
-                <div class="tabular-nums mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
-                  <span class="rounded-lg border border-emerald-500/25 bg-emerald-500/12 px-3 py-1 text-xs font-semibold text-emerald-300">✓ ${correct} Correct</span>
-                  <span class="rounded-lg border border-rose-500/25 bg-rose-500/12 px-3 py-1 text-xs font-semibold text-rose-300">✕ ${wrong} Wrong</span>
-                  ${skipped > 0 ? `<span class="rounded-lg border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-semibold text-slate-300">○ ${skipped} Skipped</span>` : ""}
-                </div>
+        <div class="sheen-card mnu-tilt-card mnu-res-hero p-6 sm:p-8" style="--res-ring:${ringColor}">
+          <div class="flex flex-col items-center text-center">
+            <div class="mnu-res-ring-wrap mnu-tilt-pop">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.08)" stroke-width="9" fill="none" />
+                <circle class="mnu-res-ring-glow" cx="60" cy="60" r="52" stroke="${ringColor}" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" />
+              </svg>
+              <div class="tabular-nums absolute inset-0 flex flex-col items-center justify-center">
+                <span class="mnu-res-pct">${pct}%</span>
+                <span class="mt-1 text-xs font-bold text-slate-400">${correct} / ${total}</span>
               </div>
             </div>
 
-            <div class="flex w-full flex-col gap-2 sm:w-auto">
+            <p class="mt-4 text-[11px] font-bold uppercase tracking-[0.22em]" style="color:${ringColor}">${verdict}</p>
+            <h1 class="mt-1.5 text-xl font-extrabold text-white sm:text-2xl">${escapeHtml(qz.title)}</h1>
+            ${qz.completedAt ? `<p class="mt-1 text-[11px] font-medium text-emerald-300/85">✓ Saved on this device · ${formatSafeSessionDate(qz.completedAt)}</p>` : ""}
+
+            <div class="mnu-res-stats">
+              <div class="mnu-res-stat" style="--st-c:#10b981">
+                <b>${correct}</b>
+                <span>Correct</span>
+              </div>
+              <div class="mnu-res-stat" style="--st-c:#f43f5e">
+                <b>${wrong}</b>
+                <span>Wrong</span>
+              </div>
+              <div class="mnu-res-stat" style="--st-c:#94a3b8">
+                <b>${skipped}</b>
+                <span>Skipped</span>
+              </div>
+            </div>
+
+            <div class="mnu-res-actions">
               ${wrong + skipped > 0 ? `
-                <button id="retryWrongBtn" type="button" class="gold-btn min-h-[42px] rounded-xl px-5 py-2 text-xs sm:text-sm">
-                  Retry Missed (${wrong + skipped})
+                <button id="retryWrongBtn" type="button" class="mnu-res-primary mnu-glint-sweep">
+                  <span>Retry Missed (${wrong + skipped})</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".22"/><path fill="currentColor" d="M12.47 8.47a.75.75 0 0 1 1.06 0l3 3a.75.75 0 0 1 0 1.06l-3 3a.75.75 0 1 1-1.06-1.06l1.72-1.72H8a.75.75 0 0 1 0-1.5h6.19l-1.72-1.72a.75.75 0 0 1 0-1.06Z"/></svg>
                 </button>
               ` : ""}
-              <button id="printResultsPdfBtn" type="button" class="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-amber-400/35 bg-amber-400/12 px-5 py-2 text-xs font-bold text-amber-200 hover:bg-amber-400/20 transition-colors sm:text-sm">
-                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M18 14.5C18 17.3284 17.9998 20.2424 17.1211 21.1211C16.2424 21.9998 14.8284 22 12 22C9.17158 22 7.75759 21.9998 6.87891 21.1211C6.00023 20.2424 6 17.3284 6 14.5H18ZM9 19C8.58579 19 8.25 19.3358 8.25 19.75C8.25 20.1642 8.58579 20.5 9 20.5H13C13.4142 20.5 13.75 20.1642 13.75 19.75C13.75 19.3358 13.4142 19 13 19H9ZM9 16C8.58579 16 8.25 16.3358 8.25 16.75C8.25 17.1642 8.58579 17.5 9 17.5H15C15.4142 17.5 15.75 17.1642 15.75 16.75C15.75 16.3358 15.4142 16 15 16H9Z" clip-rule="evenodd"/><path fill="currentColor" d="M17 9C17.5523 9 18 9.44772 18 10C18 10.5523 17.5523 11 17 11C16.4477 11 16 10.5523 16 10C16 9.44772 16.4477 9 17 9Z"/><path fill="currentColor" d="M9 9.25C9.41421 9.25 9.75 9.58579 9.75 10C9.75 10.4142 9.41421 10.75 9 10.75H6C5.58579 10.75 5.25 10.4142 5.25 10C5.25 9.58579 5.58579 9.25 6 9.25H9Z"/><path fill="currentColor" d="M12 2C14.8283 2 16.2424 2.00025 17.1211 2.87891C17.6133 3.37122 17.8296 4.03157 17.9248 5.01465C17.3658 4.99979 16.7476 4.99998 16.0703 5H7.92969C7.25208 4.99998 6.63346 4.99977 6.07422 5.01465C6.1694 4.03147 6.38657 3.37125 6.87891 2.87891C7.75759 2.00034 9.1717 2 12 2Z"/><g fill="currentColor" opacity=".5"><path d="M13 19C13.4142 19 13.75 19.3358 13.75 19.75C13.75 20.1642 13.4142 20.5 13 20.5H9C8.58579 20.5 8.25 20.1642 8.25 19.75C8.25 19.3358 8.58579 19 9 19H13Z"/><path d="M16 6C18.8284 6 20.2424 6.00023 21.1211 6.87891C21.9998 7.75759 22 9.17157 22 12C22 14.8284 21.9998 16.2424 21.1211 17.1211C20.6265 17.6156 19.9622 17.8322 18.9717 17.9268C18.9996 17.2041 19 15.3521 19 14.5C19.2761 14.5 19.5 14.2761 19.5 14C19.5 13.7239 19.2761 13.5 19 13.5H5C4.72386 13.5 4.5 13.7239 4.5 14C4.5 14.2761 4.72386 14.5 5 14.5C4.99999 15.3522 5.00035 17.204 5.02832 17.9268C4.0378 17.8322 3.37346 17.6156 2.87891 17.1211C2.00023 16.2424 2 14.8284 2 12C2 9.17157 2.00023 7.75759 2.87891 6.87891C3.75759 6.00023 5.17157 6 8 6H16Z"/><path d="M15 16C15.4142 16 15.75 16.3358 15.75 16.75C15.75 17.1642 15.4142 17.5 15 17.5H9C8.58579 17.5 8.25 17.1642 8.25 16.75C8.25 16.3358 8.58579 16 9 16H15Z"/></g></svg>
-                <span>Save Questions PDF</span>
-              </button>
-              <button id="shareResultBtn" type="button" class="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-emerald-400/30 bg-emerald-500/12 px-5 py-2 text-xs font-bold text-emerald-200 hover:bg-emerald-500/20 transition-colors sm:text-sm">
-                <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                </svg>
-                <span>Share Result</span>
-              </button>
-              <button id="retakeFullBtn" type="button" class="min-h-[42px] rounded-xl border border-white/15 bg-white/[0.04] px-5 py-2 text-xs font-semibold text-white hover:bg-white/10 transition-colors sm:text-sm">
-                Retake Full Exam
-              </button>
-              <button id="backAfterResultBtn" type="button" class="min-h-[38px] rounded-xl border border-white/10 px-5 py-1.5 text-xs font-semibold text-slate-400 hover:text-white transition-colors">
-                ${qz.returnView === "progress" ? "Back to Progress" : "Back to Subject"}
-              </button>
+              <div class="mnu-res-grid">
+                <button id="printResultsPdfBtn" type="button" style="--rt-c:#f59e0b" class="mnu-res-tile">
+                  <span class="mnu-res-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path fill="currentColor" opacity=".36" d="M6 2.75A2.25 2.25 0 0 0 3.75 5v14A2.25 2.25 0 0 0 6 21.25h12A2.25 2.25 0 0 0 20.25 19V9.25L14.25 2.75H6Z"/><path fill="currentColor" d="M12 10.25a.9.9 0 0 1 .9.9v4.1l1.55-1.55a.9.9 0 1 1 1.27 1.27l-3.08 3.08a.9.9 0 0 1-1.28 0l-3.08-3.08a.9.9 0 0 1 1.27-1.27l1.55 1.55v-4.1a.9.9 0 0 1 .9-.9Z"/></svg></span>
+                  <span>Save PDF</span>
+                </button>
+                <button id="shareResultBtn" type="button" style="--rt-c:#10b981" class="mnu-res-tile">
+                  <span class="mnu-res-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path fill="currentColor" opacity=".36" d="M9.17 10.97 15.6 7.5a.75.75 0 0 1 .72 1.32L9.88 12.3a.75.75 0 0 1-.71-1.32Zm0 2.06a.75.75 0 0 1 .71-1.32l6.44 3.47a.75.75 0 1 1-.72 1.32l-6.43-3.47Z"/><circle cx="17.5" cy="6.5" r="3" fill="currentColor"/><circle cx="17.5" cy="17.5" r="3" fill="currentColor"/><circle cx="6.5" cy="12" r="3" fill="currentColor"/></svg></span>
+                  <span>Share</span>
+                </button>
+                <button id="retakeFullBtn" type="button" style="--rt-c:#8b5cf6" class="mnu-res-tile">
+                  <span class="mnu-res-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path fill="currentColor" opacity=".34" d="M12 3.25A8.75 8.75 0 1 0 20.75 12a.75.75 0 0 1 1.5 0A10.25 10.25 0 1 1 12 1.75a.75.75 0 0 1 0 1.5Z"/><path fill="currentColor" d="M12 1.75a10.25 10.25 0 0 1 7.25 3v-2a.75.75 0 0 1 1.5 0v4a.75.75 0 0 1-.75.75h-4a.75.75 0 0 1 0-1.5h2.2A8.75 8.75 0 0 0 12 3.25a.75.75 0 0 1 0-1.5Z"/></svg></span>
+                  <span>Retake</span>
+                </button>
+                <button id="backAfterResultBtn" type="button" style="--rt-c:#94a3b8" class="mnu-res-tile">
+                  <span class="mnu-res-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".28"/><path fill="currentColor" d="M11.53 8.47a.75.75 0 0 1 0 1.06L9.81 11.25H16a.75.75 0 0 1 0 1.5H9.81l1.72 1.72a.75.75 0 1 1-1.06 1.06l-3-3a.75.75 0 0 1 0-1.06l3-3a.75.75 0 0 1 1.06 0Z"/></svg></span>
+                  <span>${qz.returnView === "progress" ? "Progress" : "Subject"}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
