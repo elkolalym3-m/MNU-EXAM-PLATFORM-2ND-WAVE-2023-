@@ -6362,3 +6362,146 @@ html[data-theme="light"] .mnu-clean-sub-card {
 html[data-theme="light"] .mnu-clean-sub-card span.truncate {
   color: #1c1810 !important;
 }
+
+
+/* ============================================================================
+   MNU v20.6 — RESTORE BIG TINTED FROSTED SQUIRCLE TILE CARDS + GLOWING ICON ORBS
+   (Eliminates tiny flat desktop boxes & empty middle gap across ALL views)
+   ============================================================================ */
+
+.mnu-lec-dock {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+.mnu-lec-primary-cta {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 48px !important;
+  padding: 0 24px !important;
+  border-radius: 999px !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.mnu-lec-tiles {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)) !important;
+  gap: 9px !important;
+  width: 100% !important;
+  flex: none !important;
+  justify-content: stretch !important;
+}
+
+.mnu-tile-btn {
+  --tile-c: #e4c164;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-height: 74px !important;
+  padding: 11px 8px !important;
+  border-radius: 20px !important;
+  border: 1px solid color-mix(in srgb, var(--tile-c) 26%, rgba(255, 255, 255, 0.10)) !important;
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--tile-c) 16%, transparent) 0%, transparent 72%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.065) 0%, rgba(12, 15, 24, 0.72) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 20px -12px rgba(0, 0, 0, 0.65) !important;
+  color: #f3ede0 !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  transition: transform 0.45s var(--ease-butter, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.35s ease, background 0.35s ease, box-shadow 0.42s ease !important;
+}
+
+.mnu-tile-btn:hover {
+  transform: translateY(-2.5px) !important;
+  border-color: color-mix(in srgb, var(--tile-c) 56%, rgba(255, 255, 255, 0.24)) !important;
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--tile-c) 28%, transparent) 0%, transparent 72%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.095) 0%, rgba(16, 20, 32, 0.80) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 14px 28px -12px color-mix(in srgb, var(--tile-c) 38%, rgba(0, 0, 0, 0.75)) !important;
+  color: #ffffff !important;
+}
+
+.mnu-tile-btn:active {
+  transform: scale(0.965) !important;
+}
+
+.mnu-tile-notes  { --tile-c: #f0c96a; }
+.mnu-tile-slides { --tile-c: #67e8f9; }
+.mnu-tile-pdf    { --tile-c: #fbbf24; }
+.mnu-tile-solved { --tile-c: #d4af37; }
+.mnu-tile-review { --tile-c: #34d399; }
+.mnu-tile-danger { --tile-c: #fb7185; }
+
+/* 36x36 Luminous Frosted Icon Orb inside every Tile Card (matches Exams squircles!) */
+.mnu-tile-ic {
+  display: grid !important;
+  place-items: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 12px !important;
+  color: var(--tile-c) !important;
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--tile-c) 30%, transparent) 0%, transparent 70%),
+    color-mix(in srgb, var(--tile-c) 14%, rgba(255, 255, 255, 0.04)) !important;
+  border: 1px solid color-mix(in srgb, var(--tile-c) 34%, rgba(255, 255, 255, 0.12)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+  transition: transform 0.42s var(--ease-butter, cubic-bezier(0.16, 1, 0.3, 1)) !important;
+}
+.mnu-tile-btn:hover .mnu-tile-ic {
+  transform: scale(1.08) !important;
+}
+.mnu-tile-ic svg {
+  width: 19px !important;
+  height: 19px !important;
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--tile-c) 45%, transparent)) !important;
+}
+.mnu-tile-lbl {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.1 !important;
+}
+
+/* Keep the Study view inline header tiles compact only when explicitly marked !flex-row */
+.mnu-tile-btn.\!flex-row {
+  flex-direction: row !important;
+  min-height: 38px !important;
+  padding: 6px 12px !important;
+  border-radius: 13px !important;
+}
+.mnu-tile-btn.\!flex-row .mnu-tile-ic {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 8px !important;
+}
+.mnu-tile-btn.\!flex-row .mnu-tile-ic svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+/* Light Mode Big Tinted Frosted Squircle Tiles */
+html[data-theme="light"] .mnu-tile-btn {
+  border-color: color-mix(in srgb, var(--tile-c) 28%, rgba(15, 18, 24, 0.08)) !important;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, color-mix(in srgb, var(--tile-c) 9%, #f5efe2) 100%) !important;
+  color: #1c1810 !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 8px 18px -12px rgba(15, 18, 24, 0.16) !important;
+}
+html[data-theme="light"] .mnu-tile-btn:hover {
+  border-color: color-mix(in srgb, var(--tile-c) 54%, rgba(15, 18, 24, 0.14)) !important;
+  color: #0f172a !important;
+}
