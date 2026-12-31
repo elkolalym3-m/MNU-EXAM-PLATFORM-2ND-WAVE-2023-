@@ -6815,3 +6815,53 @@ html[data-theme="light"] .lec-card-item[class*="tone-"] {
     radial-gradient(ellipse 70% 120% at 8% 0%, color-mix(in srgb, var(--topic-c, #b5831c) 9%, transparent) 0%, transparent 62%),
     linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 241, 231, 0.90) 100%) !important;
 }
+
+
+/* ============================================================================
+   MNU v20.13 — TRUE APPLE LIQUID GLASS TILES & ROSE MISTAKES CTA
+   ============================================================================ */
+
+.mnu-lec-primary-cta.mnu-cta-rose {
+  color: #fff1f2 !important;
+  background: linear-gradient(135deg, #fb7185 0%, #e11d48 56%, #be123c 100%) !important;
+  border-color: rgba(253, 164, 175, 0.55) !important;
+  box-shadow: 0 10px 26px -10px rgba(244, 63, 94, 0.55), inset 0 1.2px 0 rgba(255, 255, 255, 0.42) !important;
+}
+
+/* True Apple Liquid Glass Specular Sheen on EVERY Tile Card (matching Download All PDFs) */
+.mnu-tile-btn {
+  position: relative !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(circle at 30% 15%, color-mix(in srgb, var(--tile-c) 24%, transparent) 0%, transparent 68%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.14) 0%, rgba(16, 20, 34, 0.62) 100%) !important;
+  border: 1px solid color-mix(in srgb, var(--tile-c) 34%, rgba(255, 255, 255, 0.20)) !important;
+  box-shadow:
+    inset 0 1.25px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.26),
+    0 12px 26px -14px color-mix(in srgb, var(--tile-c) 36%, rgba(0, 0, 0, 0.72)) !important;
+  backdrop-filter: blur(20px) saturate(195%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(195%) !important;
+}
+.mnu-tile-btn::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 1px 10px auto 10px !important;
+  height: 40% !important;
+  border-radius: 9999px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, transparent 100%) !important;
+  pointer-events: none !important;
+}
+.mnu-tile-btn > * {
+  position: relative;
+  z-index: 1;
+}
+html[data-theme="light"] .mnu-tile-btn {
+  background:
+    radial-gradient(circle at 30% 15%, color-mix(in srgb, var(--tile-c) 18%, transparent) 0%, transparent 68%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 238, 226, 0.88) 100%) !important;
+  border-color: color-mix(in srgb, var(--tile-c) 34%, rgba(15, 18, 24, 0.10)) !important;
+  box-shadow:
+    inset 0 1.25px 0 #ffffff,
+    0 10px 22px -14px rgba(15, 18, 24, 0.18) !important;
+}

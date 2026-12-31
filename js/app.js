@@ -6,8 +6,8 @@
   "use strict";
 
   const APP_RELEASE = null;
-  const APP_BUILD_ID = "2026-12-31-v20.12";
-  const ASSET_VER = "168";
+  const APP_BUILD_ID = "2026-12-31-v20.13";
+  const ASSET_VER = "169";
   const SUBJECT_ACCENTS = {
     "clinical-pharmacy-practice": "#f43f5e",
     "medical-microbiology": "#06b6d4",
@@ -2301,7 +2301,7 @@
                 <button id="downloadAllPdfsBtn" type="button" title="Download all ${totalPdfCount} lecture PDFs as ZIP" class="mnu-download-all-hero lg-dl-pill w-full sm:w-auto inline-flex items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 text-xs font-extrabold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
                   <span class="inline-flex items-center gap-2.5">
                     <span class="lg-dl-icon-orb" aria-hidden="true">
-                      <svg width="17" height="17" class="pro-dl-svg" viewBox="0 0 24 24" fill="none"><path fill="currentColor" opacity=".28" d="M4.5 15.25C4.5 14.56 5.06 14 5.75 14H18.25C18.94 14 19.5 14.56 19.5 15.25V17.5C19.5 19.43 17.93 21 16 21H8C6.07 21 4.5 19.43 4.5 17.5V15.25Z"/><path fill="currentColor" d="M5.75 17.75C5.75 18.44 6.31 19 7 19H17C17.69 19 18.25 18.44 18.25 17.75V16.75C18.25 16.34 18.59 16 19 16C19.41 16 19.75 16.34 19.75 16.75V17.75C19.75 19.27 18.52 20.5 17 20.5H7C5.48 20.5 4.25 19.27 4.25 17.75V16.75C4.25 16.34 4.59 16 5 16C5.41 16 5.75 16.34 5.75 16.75V17.75Z"/><g class="dl-arrow-g"><path fill="currentColor" d="M12 3C12.55 3 13 3.45 13 4V11.59L15.29 9.3C15.68 8.91 16.31 8.91 16.7 9.3C17.09 9.69 17.09 10.32 16.7 10.71L12.71 14.7C12.32 15.09 11.69 15.09 11.3 14.7L7.3 10.71C6.91 10.32 6.91 9.69 7.3 9.3C7.69 8.91 8.32 8.91 8.71 9.3L11 11.59V4C11 3.45 11.45 3 12 3Z"/></g></svg>
+                      <svg width="19" height="19" class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".30" d="M3.5 14.5C3.5 13.67 4.17 13 5 13h14c.83 0 1.5.67 1.5 1.5v2.75A3.75 3.75 0 0 1 16.75 21h-9.5A3.75 3.75 0 0 1 3.5 17.25V14.5Z"/><path fill="currentColor" opacity=".55" d="M7.5 17a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 7.5 17Z"/><g class="dl-arrow-g"><path fill="currentColor" d="M12 2.75a1 1 0 0 1 1 1v7.34l2.22-2.22a1 1 0 1 1 1.41 1.41l-3.92 3.92a1 1 0 0 1-1.42 0L7.37 10.28a1 1 0 1 1 1.41-1.41L11 11.09V3.75a1 1 0 0 1 1-1Z"/></g></svg>
                     </span>
                     <span class="text-[13px] font-extrabold tracking-tight">Download All PDFs</span>
                   </span>
@@ -2478,16 +2478,22 @@
                 <div class="forge-acc-body" aria-hidden="true">
                   <div class="forge-acc-inner">
                     <div class="forge-acc-content border-t border-white/[0.07] px-3.5 pb-3.5 pt-3">
-                      <div class="flex items-center gap-2">
-                        <button id="startMistakesBtn" type="button" ${mistakesCnt === 0 ? "disabled" : ""} class="flex min-h-[38px] flex-1 items-center justify-center gap-2 rounded-xl border border-rose-400/40 bg-rose-500/15 px-3 py-1.5 text-xs font-bold text-rose-200 transition-colors hover:bg-rose-500/25 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400">
+                      <div class="mnu-lec-dock">
+                        <button id="startMistakesBtn" type="button" ${mistakesCnt === 0 ? "disabled" : ""} class="mnu-lec-primary-cta mnu-cta-rose mnu-glint-sweep disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400">
+                          <span class="mnu-lec-cta-icon" aria-hidden="true"><svg class="h-[20px] w-[20px] shrink-0" viewBox="0 0 256 256" fill="none" aria-hidden="true"><g fill="currentColor"><path d="M176 128a48 48 0 1 1-48-48a48 48 0 0 1 48 48" opacity=".2"/><path d="M221.87 83.16A104.1 104.1 0 1 1 195.67 49l22.67-22.68a8 8 0 0 1 11.32 11.32l-96 96a8 8 0 0 1-11.32-11.32l27.72-27.72a40 40 0 1 0 17.87 31.09a8 8 0 1 1 16-.9a56 56 0 1 1-22.38-41.65l22.75-22.75a87.88 87.88 0 1 0 23.13 29.67a8 8 0 0 1 14.44-6.9"/></g></svg></span>
                           <span>${mistakesCnt > 0 ? `Review Mistakes (${mistakesCnt})` : "No Mistakes Yet"}</span>
-                          ${mistakesCnt > 0 ? '<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>' : ""}
                         </button>
                         ${mistakesCnt > 0 ? `
-                          <button id="printMistakesPdfBtn" type="button" title="Download Solved Mistakes as PDF" class="mnu-dl-gold-ui inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition-all active:scale-[0.97]"><svg width="15" height="15" class="shrink-0 pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".28" d="M6 2.75A2.25 2.25 0 0 0 3.75 5v14A2.25 2.25 0 0 0 6 21.25h12A2.25 2.25 0 0 0 20.25 19V9.25L14.25 2.75H6Z"/><path fill="currentColor" d="M14 2.75v4.5a2 2 0 0 0 2 2h4.25L14 2.75Z" opacity=".55"/><g class="dl-arrow-g"><path fill="currentColor" d="M12 10.25a.9.9 0 0 1 .9.9v4.1l1.55-1.55a.9.9 0 1 1 1.27 1.27l-3.08 3.08a.9.9 0 0 1-1.28 0l-3.08-3.08a.9.9 0 0 1 1.27-1.27l1.55 1.55v-4.1a.9.9 0 0 1 .9-.9Z"/></g></svg><span>Solved PDF</span></button>
-                          <button id="clearMistakesBtn" type="button" title="Clear all saved mistakes" class="min-h-[38px] rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-                            Clear
-                          </button>
+                          <div class="mnu-lec-tiles">
+                            <button id="printMistakesPdfBtn" type="button" title="Download Solved Mistakes as PDF" class="mnu-tile-btn mnu-tile-solved focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75">
+                              <span class="mnu-tile-ic" aria-hidden="true"><svg class="pro-dl-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".28" d="M5.5 2.75A2.25 2.25 0 0 0 3.25 5v14A2.25 2.25 0 0 0 5.5 21.25h7.15a5.75 5.75 0 0 1 6.1-8.8V8.8a2.25 2.25 0 0 0-.66-1.59l-3.8-3.8a2.25 2.25 0 0 0-1.59-.66H5.5Z"/><path fill="currentColor" opacity=".62" d="M13 2.9v4.1A1.75 1.75 0 0 0 14.75 8.75h4.1L13 2.9Z"/><path fill="currentColor" d="M7.25 10.5a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Zm0 3.25a.75.75 0 0 1 .75-.75h2.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Z"/><g class="dl-arrow-g"><circle cx="17.25" cy="17.25" r="4.75" fill="currentColor"/><path d="M15.15 17.3l1.35 1.35 2.7-2.8" stroke="#0c0e14" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
+                              <span class="mnu-tile-lbl">Solved PDF</span>
+                            </button>
+                            <button id="clearMistakesBtn" type="button" title="Clear all saved mistakes" class="mnu-tile-btn mnu-tile-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/75">
+                              <span class="mnu-tile-ic" aria-hidden="true"><svg class="h-[18px] w-[18px]" viewBox="0 0 256 256" fill="none" aria-hidden="true"><g fill="currentColor"><path d="M200 56v152a8 8 0 0 1-8 8H64a8 8 0 0 1-8-8V56Z" opacity=".2"/><path d="M216 48h-40v-8a24 24 0 0 0-24-24h-48a24 24 0 0 0-24 24v8H40a8 8 0 0 0 0 16h8v144a16 16 0 0 0 16 16h128a16 16 0 0 0 16-16V64h8a8 8 0 0 0 0-16M96 40a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v8H96Zm96 168H64V64h128Zm-80-104v64a8 8 0 0 1-16 0v-64a8 8 0 0 1 16 0m48 0v64a8 8 0 0 1-16 0v-64a8 8 0 0 1 16 0"/></g></svg></span>
+                              <span class="mnu-tile-lbl">Clear</span>
+                            </button>
+                          </div>
                         ` : ""}
                       </div>
                     </div>
@@ -2545,10 +2551,8 @@
               const lecLower = `${lec.id || ""} ${lec.title || ""}`.toLowerCase();
               let lecTone = "tone-gold";
               let lecSvg = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".32" d="M9.5 3h5v5.1l4.15 7.45A3 3 0 0 1 16.03 20H7.97a3 3 0 0 1-2.62-4.45L9.5 8.1V3Z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 3h7M10 3v5.2L5.6 16a2.5 2.5 0 0 0 2.18 3.7h8.44A2.5 2.5 0 0 0 18.4 16L14 8.2V3M7.8 14.5h8.4"/></svg>`;
-              if (isLecDone) {
-                lecTone = "tone-emerald";
-                lecSvg = `<svg class="mnu-draw-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" opacity=".22"/><path pathLength="1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M7.5 12.5l3 3 6-6.5"/></svg>`;
-              } else if (/insulin|diabet|glucose|hypoglyc/.test(lecLower)) {
+              /* Keep real lecture topic icon & color even when completed */
+              if (/insulin|diabet|glucose|hypoglyc/.test(lecLower)) {
                 lecTone = "tone-cyan";
                 lecSvg = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" opacity=".30" d="M12 3.2C9.2 7.1 6.5 10.6 6.5 14a5.5 5.5 0 1 0 11 0c0-3.4-2.7-6.9-5.5-10.8Z"/><path stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2C9.2 7.1 6.5 10.6 6.5 14a5.5 5.5 0 1 0 11 0c0-3.4-2.7-6.9-5.5-10.8Z"/><path stroke="currentColor" stroke-width="1.85" stroke-linecap="round" d="M12 11.5v5M9.5 14h5"/></svg>`;
               } else if (/thyroid|endocrin/.test(lecLower)) {
